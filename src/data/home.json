@@ -1,0 +1,88 @@
+{
+  "hero": {
+    "kicker": "hi! engineer · teacher · small-business builder",
+    "heading": "I build AI tools for local businesses and classrooms, then teach people to use them.",
+    "blurb": "Two years as a software engineer at AT&T, internships at a streaming startup and a security company, and 7+ years teaching math, science and code, about ten hours a week. I build the thing, then stay until the people using it can run it without me.",
+    "sketch": "Hero",
+    "proof": [
+      {
+        "big": "$2M+",
+        "small": "in revenue through sites built by the AT&T platform I worked on"
+      },
+      {
+        "big": "58% → 100%",
+        "small": "of official MCAT sample-exam questions covered by my study material"
+      },
+      {
+        "big": "0 → 1000s",
+        "small": "of views for the sushi restaurant sites I built"
+      },
+      {
+        "big": "3,000+ hours",
+        "small": "of teaching over 7+ years: algebra, calculus, bio, chem, neuroscience, Python, JavaScript"
+      }
+    ]
+  },
+  "experience": {
+    "kicker": "Professional Experience",
+    "heading": "Where I learned to ship"
+  },
+  "now": {
+    "kicker": "now",
+    "heading": "Building for local businesses",
+    "blurb": "Restaurants, real estate, tax offices, grocery stores. Walk in with a pitch and the pitchforks come up: owners hear from consultants, buyers and outright scammers every week.",
+    "story": [
+      {
+        "sketch": "ShopFirstKnock",
+        "caption": "Fair enough. So instead of pitching, I come back with something <strong>already built</strong>…"
+      },
+      {
+        "sketch": "ShopSomethingBuilt",
+        "caption": "…and \"more tech overhead?\" turns into \"okay, maybe the <strong>technical credit</strong> AI brings is worth it.\""
+      }
+    ]
+  },
+  "teaching": {
+    "kicker": "Teaching",
+    "heading": "7+ years teaching, and better tools for it",
+    "blurb": "Since I was 18, I've taught or tutored about ten hours almost every week: algebra, calculus, biology, chemistry, neuroscience, and coding in Python and JavaScript. I also design curricula for companies. How well you learn depends mostly on who teaches you, so I build things that help teachers. I work with tutoring centers and with public and private schools.",
+    "feature": {
+      "title": "An MCAT prep pipeline built on three agents",
+      "intro": "I built an MCAT study site that maps every piece of generated material back to the official MCAT content, and back-tested it against the official sample exams.",
+      "impact": "OpenStax textbook outlines alone covered 58% of the questions on the official MCAT sample exams. The generated material covers 100%.",
+      "next": "More varied questions. Tracing how each one levels up from the content underneath it. Then, based on the research, compressing the material into pictures, diagrams and relationships instead of pages of text.",
+      "steps": [
+        {
+          "name": "Auditor.",
+          "text": "Checks that the material covers every question type and stays compliant."
+        },
+        {
+          "name": "Question generator.",
+          "text": "Writes new questions from the level-up graph of the concepts, instead of paraphrasing the source."
+        },
+        {
+          "name": "Storyteller.",
+          "text": "Finds the real stories behind each lesson, who discovered what and how, so ideas stick and students see knowledge doesn't come from nowhere."
+        }
+      ]
+    },
+    "side": [
+      {
+        "title": "Interactive lesson games",
+        "text": "I help teachers turn lessons into games students want to play, then measure whether they learned more."
+      },
+      {
+        "title": "A research newsletter for teachers",
+        "text": "Teachers pick the topics; each issue sends them education research on what helps students, so what they try in class has evidence behind it."
+      }
+    ]
+  },
+  "notes": {
+    "kicker": "notes",
+    "heading": "What drives me"
+  },
+  "contact": {
+    "heading": "Need someone who can build the AI tool and teach people to use it?",
+    "blurb": "I'm looking for roles helping businesses and schools adopt AI. I'd like to hear what you're working on."
+  }
+}

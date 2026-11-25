@@ -1,0 +1,23 @@
+---
+// on the left, a figure squints through a magnifying glass at a tiny box labelled pain point; on the right, two smiling figures toss a ball
+// Shapes inside <g class="ink"> get the hand-drawn wobble and ink stroke automatically.
+import Sketch from '../components/sketch/Sketch.astro';
+---
+<Sketch viewBox="0 0 1000 300" label="Sketch: on the left, a figure squints through a magnifying glass at a tiny box labelled pain point; on the right, two smiling figures toss a ball">
+<g class="ink">
+<circle cx="140" cy="120" r="22" fill="#FFFFFF"/><path d="M132 130 h16"/>
+<path d="M145 142 Q160 190 150 220 M152 170 L215 200 M152 170 L120 200 M150 220 L130 280 M150 220 L172 280"/>
+<circle cx="232" cy="212" r="20" fill="#FFFFFF"/><path d="M218 198 L210 190"/>
+<rect x="250" y="250" width="28" height="24" fill="#FFE38F"/>
+<path d="M480 70 V280" stroke-dasharray="8 10" stroke="#868E96"/>
+<circle cx="620" cy="120" r="22" fill="#FFE38F"/><path d="M611 127 Q620 137 629 127 M620 142 V215 M620 165 L585 135 M620 165 L660 135 M620 215 L602 275 M620 215 L640 275"/>
+<circle cx="880" cy="120" r="22" fill="#FFE38F"/><path d="M871 127 Q880 137 889 127 M880 142 V215 M880 165 L845 135 M880 165 L915 135 M880 215 L862 275 M880 215 L900 275"/>
+<path d="M665 128 Q750 10 840 128" stroke-dasharray="6 9" stroke="#868E96"/>
+<circle cx="750" cy="68" r="15" fill="#FFC94D"/>
+</g>
+<circle cx="613" cy="114" r="3" fill="#1E1E1E"/><circle cx="627" cy="114" r="3" fill="#1E1E1E"/>
+<circle cx="873" cy="114" r="3" fill="#1E1E1E"/><circle cx="887" cy="114" r="3" fill="#1E1E1E"/>
+<text x="40" y="45" font-size="23" fill="#1E1E1E">"find a pain point…"</text>
+<text x="290" y="270" font-size="17" fill="#4A4238">pain point</text>
+<text x="560" y="45" font-size="23" fill="#B4410F">…or ask what would be fun?</text>
+</Sketch>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import { getNotes, noteUrl } from '../../lib/content.ts';
+const notes = await getNotes();
+---
+<BaseLayout title="Notes" description="Short illustrated essays on engineering, teaching and building for fun.">
+  <section class="wrap page">
+    <p class="kicker">notes</p>
+    <h1>Every story, with sketches</h1>
+    <p class="lede">Why I build, why I teach, and what I'm figuring out along the way.</p>
+    <div class="grid-auto list">
+      {notes.map((n) => (
+        <NoteCard href={noteUrl(n.id)} title={n.data.title} summary={n.data.summary} thumbnail={n.data.thumbnail} kicker={n.data.kicker} />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .page { padding-top: 24px; padding-bottom: 40px; }
+  h1 { font-size: clamp(36px, 5vw, 52px); margin-bottom: 16px; }
+  .list { margin-top: 40px; }
+</style>

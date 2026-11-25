@@ -1,0 +1,158 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import ExperienceCard from '../components/ExperienceCard.astro';
+import NoteCard from '../components/NoteCard.astro';
+import SketchByName from '../components/sketch/SketchByName.astro';
+import Impact from '../components/Impact.astro';
+import { home, HOME_FILE as H } from '../data/home.ts';
+import { edit, editBody } from '../lib/edit.ts';
+import { getNotes, getExperience, getProjects, noteUrl } from '../lib/content.ts';
+
+const [notes, jobs, projects] = await Promise.all([getNotes(), getExperience(), getProjects()]);
+const projectBodies = await Promise.all(projects.map(async (p) => ({ ...p, Content: (await render(p)).Content })));
+const teachingNotes = notes.filter((n) => n.data.placement === 'teaching');
+const driveNotes = notes.filter((n) => n.data.placement === 'notes');
+const { hero, experience, now, teaching, notes: notesCopy } = home;
+---
+<BaseLayout>
+  <!-- HERO -->
+  <section class="wrap hero">
+    <div class="hero-text">
+      <p class="kicker" {...edit(H, 'hero.kicker')}>{hero.kicker}</p>
+      <h1 {...edit(H, 'hero.heading')}>{hero.heading}</h1>
+      <p class="lede" {...edit(H, 'hero.blurb')}>{hero.blurb}</p>
+      <div class="actions">
+        <a class="btn btn--dark" href="#contact">Get in touch</a>
+        <a class="btn btn--light" href="#experience">See the work</a>
+      </div>
+    </div>
+    <div class="hero-art"><SketchByName name={hero.sketch} /></div>
+    <ul class="proof" aria-label="Results">
+      {hero.proof.map((p, i) => (
+        <li>
+          <span class="big hand" {...edit(H, `hero.proof.${i}.big`)}>{p.big}</span>
+          <span class="small" {...edit(H, `hero.proof.${i}.small`)}>{p.small}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- PROFESSIONAL EXPERIENCE (src/content/experience) -->
+  <Section id="experience" edit="experience" kicker={experience.kicker} heading={experience.heading}>
+    {jobs.map((job) => <ExperienceCard job={job} />)}
+  </Section>
+
+  <!-- NOW: SMALL BUSINESSES (story in data/home.json, cards in src/content/projects) -->
+  <Section id="now" edit="now" kicker={now.kicker} heading={now.heading} blurb={now.blurb}>
+    <article class="card card--ink story">
+      {now.story.map((s, i) => (
+        <>
+          <SketchByName name={s.sketch} />
+          <p class="caption hand" {...edit(H, `now.story.${i}.caption`, { html: true })} set:html={s.caption} />
+        </>
+      ))}
+    </article>
+    <div class="grid-auto projects">
+      {projectBodies.map(({ data, Content, filePath }) => (
+        <article class="card">
+          <p class="eyebrow" {...edit(filePath, 'client')}>{data.client}</p>
+          <h3 {...edit(filePath, 'title')}>{data.title}</h3>
+          <div class="md" {...editBody(filePath)}><Content /></div>
+          {data.impact && <div class="card-impact"><Impact text={data.impact} edit={edit(filePath, 'impact')} /></div>}
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <!-- TEACHING -->
+  <Section id="teaching" edit="teaching" kicker={teaching.kicker} heading={teaching.heading} blurb={teaching.blurb}>
+    <div class="teach">
+      <div class="card feature">
+        <h3 {...edit(H, 'teaching.feature.title')}>{teaching.feature.title}</h3>
+        <p class="muted" {...edit(H, 'teaching.feature.intro')}>{teaching.feature.intro}</p>
+        <div class="feature-impact"><Impact text={teaching.feature.impact} edit={edit(H, 'teaching.feature.impact')} /></div>
+        <ol class="agents">
+          {teaching.feature.steps.map((s, i) => (
+            <li><span class="num hand">{i + 1}</span><span><strong {...edit(H, `teaching.feature.steps.${i}.name`)}>{s.name}</strong> <span {...edit(H, `teaching.feature.steps.${i}.text`)}>{s.text}</span></span></li>
+          ))}
+        </ol>
+        <p class="next"><span class="hand">next →</span> <span {...edit(H, 'teaching.feature.next')}>{teaching.feature.next}</span></p>
+      </div>
+      <div class="side">
+        {teaching.side.map((c, i) => (
+          <div class="card">
+            <h3 {...edit(H, `teaching.side.${i}.title`)}>{c.title}</h3>
+            <p class="muted" {...edit(H, `teaching.side.${i}.text`)}>{c.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+    {teachingNotes.map((n) => (
+      <div class="teach-note">
+        <NoteCard wide file={n.filePath} href={noteUrl(n.id)} title={n.data.title} summary={n.data.summary}
+          thumbnail={n.data.thumbnail} kicker="new article" cta="Read it and join in →" />
+      </div>
+    ))}
+  </Section>
+
+  <!-- NOTES (src/content/notes, placement: notes) -->
+  <Section id="notes" edit="notes" kicker={notesCopy.kicker} heading={notesCopy.heading}>
+    <div class="grid-auto">
+      {driveNotes.map((n) => (
+        <NoteCard file={n.filePath} href={noteUrl(n.id)} title={n.data.title} summary={n.data.summary} thumbnail={n.data.thumbnail} />
+      ))}
+    </div>
+    <p class="all"><a href={`${import.meta.env.BASE_URL}notes/`}>All notes →</a></p>
+  </Section>
+</BaseLayout>
+
+<style>
+  .hero { padding-top: 48px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .hero-text { flex: 999 1 520px; min-width: 0; }
+  .hero-art { flex: 1 1 360px; min-width: 0; }
+  h1 { font-size: clamp(38px, 5vw, 58px); line-height: 1.08; }
+  .hero .lede { font-size: 20px; margin-top: 24px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+  .proof {
+    flex: 1 1 100%; list-style: none; margin: 8px 0 0; padding: 28px 0 0;
+    border-top: 2px dashed var(--line);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px;
+  }
+  .proof li { display: flex; flex-direction: column; gap: 4px; }
+  .proof .big {
+    font-size: 34px; line-height: 1.1; color: var(--accent); font-weight: 700; align-self: flex-start;
+    background: linear-gradient(transparent 55%, var(--highlighter) 55%, var(--highlighter) 90%, transparent 90%);
+    padding: 0 4px;
+  }
+  .proof .small { color: var(--ink-soft); font-size: 15px; line-height: 1.45; }
+
+  .story { margin-bottom: 32px; }
+  .caption { margin: 12px auto; max-width: 680px; text-align: center; font-size: 22px; line-height: 1.4; }
+  .caption :global(strong) { color: var(--accent); }
+  .projects h3 { font-size: 21px; line-height: 1.25; margin-bottom: 12px; }
+  .eyebrow { font-size: 14px; color: var(--ink-mute); margin-bottom: 6px; }
+  .md { color: var(--ink-soft); }
+  .md :global(p + p) { margin-top: 12px; }
+
+  .teach { display: flex; flex-wrap: wrap; gap: 32px; }
+  .feature { flex: 999 1 520px; min-width: 0; }
+  .feature h3 { font-size: 24px; margin-bottom: 8px; }
+  .agents { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .agents li { display: flex; gap: 16px; align-items: flex-start; }
+  .num { flex: 0 0 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); background: var(--highlighter); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .side { flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px; }
+  .side .card { padding: 24px; }
+  .side h3 { font-size: 20px; margin-bottom: 6px; }
+  .side p { font-size: 16px; }
+  .teach-note { margin-top: 32px; }
+  .card-impact { margin-top: 16px; }
+  .card-impact :global(.impact) { margin-bottom: 0; }
+  .feature-impact { margin-top: 14px; }
+  .feature-impact :global(.impact) { margin-bottom: 0; }
+  .next { margin-top: 22px; padding-top: 16px; border-top: 2px dashed var(--line); color: var(--ink-soft); }
+  .next .hand { color: var(--accent); font-size: 19px; }
+  .all { margin-top: 24px; font-weight: 800; }
+</style>

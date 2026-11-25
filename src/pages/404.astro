@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sketch from '../components/sketch/Sketch.astro';
+import Stick from '../components/sketch/Stick.astro';
+---
+<BaseLayout title="Page not found">
+  <section class="wrap lost">
+    <Sketch viewBox="0 0 600 280" label="Sketch: a confused stick figure shrugs next to a big question mark">
+      <g class="ink"><Stick x={220} y={80} mood="neutral" arms="up" /></g>
+      <text x="320" y="190" font-size="140" fill="#B4410F">?</text>
+    </Sketch>
+    <h1>This page wandered off.</h1>
+    <p class="lede">Let's get you back somewhere useful.</p>
+    <p><a class="btn btn--dark" href={import.meta.env.BASE_URL}>Back to the portfolio</a></p>
+  </section>
+</BaseLayout>
+<style>
+  .lost { max-width: 640px; padding-block: 24px 40px; text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  h1 { font-size: 40px; }
+</style>

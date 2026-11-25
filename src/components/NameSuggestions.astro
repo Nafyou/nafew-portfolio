@@ -1,0 +1,97 @@
+---
+/**
+ * Visitors suggest names (or anything else). Collected ideas are sent to:
+ *  - site.formEndpoint (e.g. Formspree) if set → stored in your inbox/dashboard, visitor sees "thanks!"
+ *  - otherwise an email draft to site.email opens with their ideas filled in.
+ * Works without JavaScript too: the form then posts straight to the endpoint (or opens mail).
+ */
+import { site } from '../site.config.ts';
+interface Props { question?: string; starters?: string[]; topic?: string }
+const { question = 'Your idea', starters = [], topic = 'Name idea for interactive AI-based games' } = Astro.props;
+const action = site.formEndpoint || `mailto:${site.email}?subject=${encodeURIComponent(topic)}`;
+---
+<form class="suggest card card--ink" action={action} method={site.formEndpoint ? 'post' : 'get'}
+  data-endpoint={site.formEndpoint} data-email={site.email} data-topic={topic}>
+  <label for="suggest-idea" class="q">{question}</label>
+  {starters.length > 0 && <p class="starters">A few to get you started: {starters.join(', ')}.</p>}
+  <div class="row">
+    <input id="suggest-idea" name="idea" type="text" required maxlength="80" placeholder="e.g. PLAI" autocomplete="off" />
+    <button class="btn btn--sun" type="button" data-add>Add my idea</button>
+  </div>
+  <div class="ideas" hidden>
+    <p class="hand">your ideas so far:</p>
+    <ul data-list></ul>
+    <label class="from" for="suggest-name">Your name (optional)</label>
+    <input id="suggest-name" name="name" type="text" maxlength="60" autocomplete="name" />
+    <button class="btn btn--dark" type="submit">Send them to Nafew</button>
+  </div>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.suggest').forEach((form) => {
+    const input = form.querySelector<HTMLInputElement>('#suggest-idea')!;
+    const list = form.querySelector<HTMLUListElement>('[data-list]')!;
+    const box = form.querySelector<HTMLDivElement>('.ideas')!;
+    const status = form.querySelector<HTMLParagraphElement>('.status')!;
+    const ideas: string[] = [];
+
+    const add = () => {
+      const v = input.value.trim();
+      if (!v) { input.focus(); return; }
+      ideas.push(v);
+      const li = document.createElement('li');
+      li.textContent = v;
+      list.appendChild(li);
+      box.hidden = false;
+      input.value = '';
+      input.required = false;
+      input.focus();
+    };
+    form.querySelector('[data-add]')!.addEventListener('click', add);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (input.value.trim()) add();
+      if (!ideas.length) return;
+      const name = (form.querySelector('#suggest-name') as HTMLInputElement).value.trim();
+      const { endpoint, email, topic } = form.dataset;
+      if (endpoint) {
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ topic, ideas: ideas.join(', '), name, page: location.pathname }),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+          status.textContent = 'Thank you! Your ideas are in.';
+          list.innerHTML = ''; ideas.length = 0; box.hidden = true;
+        } catch {
+          status.textContent = "Couldn't send just now. Please try again in a moment.";
+        }
+      } else {
+        const body = ideas.join('\n') + (name ? `\n\n— ${name}` : '');
+        location.href = `mailto:${email}?subject=${encodeURIComponent(topic || 'Idea')}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Your email app should open with your ideas filled in.';
+      }
+    });
+  });
+</script>
+
+<style>
+  .suggest { margin-top: 24px; }
+  .q { display: block; font-weight: 800; font-size: 20px; }
+  .starters { color: var(--ink-soft); font-size: 16px; margin: 4px 0 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  input { flex: 1 1 240px; min-height: 48px; padding: 0 16px; font: inherit; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+  .ideas { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .ideas[hidden] { display: none; }
+  .ideas .hand { font-size: 20px; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  ul :global(li) { padding: 4px 14px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-family: var(--font-hand); font-size: 19px; }
+  .from { font-weight: 700; font-size: 15px; }
+  .ideas input { width: 100%; max-width: 360px; flex: none; }
+  .status { margin-top: 10px; font-weight: 700; color: var(--accent); }
+</style>

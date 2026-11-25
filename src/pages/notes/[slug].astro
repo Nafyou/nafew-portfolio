@@ -1,0 +1,41 @@
+---
+// One page per file in src/content/notes. The URL is the file name: why-i-make-games.mdx → /notes/why-i-make-games/
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import { mdxComponents } from '../../components/mdx.ts';
+import { getNotes, noteUrl } from '../../lib/content.ts';
+import { edit, editBody } from '../../lib/edit.ts';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note, i) => ({
+    params: { slug: note.id },
+    props: { note, prev: notes[i - 1], next: notes[i + 1], index: i + 1, total: notes.length },
+  }));
+}
+const { note, prev, next } = Astro.props;
+const { Content } = await render(note);
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title={note.data.title} description={note.data.summary} type="article">
+  <article class="wrap article">
+    <a class="back" href={base}>← Back to portfolio</a>
+    {note.data.kicker && <p class="kicker" {...edit(note.filePath, 'kicker')}>{note.data.kicker}</p>}
+    <h1 {...edit(note.filePath, 'title')}>{note.data.title}</h1>
+    <div class="prose" {...editBody(note.filePath)}><Content components={mdxComponents} /></div>
+    <div class="share"><ShareButton title={note.data.title} /></div>
+    <nav class="pager" aria-label="More notes">
+      {prev ? <a href={noteUrl(prev.id)}>← {prev.data.title}</a> : <a href={base}>← Portfolio</a>}
+      {next ? <a href={noteUrl(next.id)}>Next: {next.data.title} →</a> : <a href={`${base}notes/`}>All notes →</a>}
+    </nav>
+  </article>
+</BaseLayout>
+<style>
+  .article { max-width: 884px; padding-top: 24px; padding-bottom: 40px; }
+  .back { display: inline-block; font-weight: 700; margin-bottom: 28px; }
+  h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1.1; margin-bottom: 20px; }
+  .prose :global(.lede) { font-size: 21px; color: var(--ink-soft); }
+  .share { margin-top: 40px; display: flex; align-items: center; }
+  .pager { margin-top: 40px; padding-top: 28px; border-top: 2px dashed #D8CCB6; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-weight: 700; }
+</style>

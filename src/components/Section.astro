@@ -1,0 +1,22 @@
+---
+// A standard page section: kicker (small handwritten label), heading, optional blurb, then your content.
+// `edit` is this section's key in home.json (e.g. 'teaching'), so its words are click-to-edit under `npm run dev`.
+import { edit as tag } from '../lib/edit.ts';
+import { HOME_FILE } from '../data/home.ts';
+interface Props { id: string; kicker?: string; heading: string; blurb?: string; edit?: string }
+const { id, kicker, heading, blurb, edit } = Astro.props;
+const t = (field: string) => (edit ? tag(HOME_FILE, `${edit}.${field}`) : {});
+---
+<section id={id} class="wrap section">
+  {kicker && <p class="kicker" {...t('kicker')}>{kicker}</p>}
+  <h2 {...t('heading')}>{heading}</h2>
+  {blurb && <p class="lede" {...t('blurb')}>{blurb}</p>}
+  <div class="content"><slot /></div>
+</section>
+<style>
+  .section { padding-top: 88px; padding-bottom: 24px; scroll-margin-top: 16px; }
+  h2 { font-size: 40px; margin-bottom: 16px; }
+  .lede { margin-bottom: 40px; }
+  .content { margin-top: 24px; }
+  @media (max-width: 640px) { h2 { font-size: 32px; } .section { padding-top: 64px; } }
+</style>

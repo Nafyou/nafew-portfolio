@@ -1,0 +1,23 @@
+---
+// "Share this" button: uses the phone's share sheet when available, otherwise copies the link.
+interface Props { title: string }
+const { title } = Astro.props;
+---
+<button class="btn btn--light share" type="button" data-share data-title={title}>Share this story</button>
+<span class="share-status" role="status" aria-live="polite"></span>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const status = btn.nextElementSibling as HTMLElement;
+      const data = { title: btn.dataset.title, url: location.href };
+      try {
+        if (navigator.share) { await navigator.share(data); return; }
+        await navigator.clipboard.writeText(location.href);
+        status.textContent = 'Link copied!';
+      } catch { /* user closed the share sheet */ }
+    });
+  });
+</script>
+<style>
+  .share-status { margin-left: 12px; font-weight: 700; color: var(--accent); }
+</style>

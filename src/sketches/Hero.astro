@@ -1,0 +1,22 @@
+---
+// a smiling stick figure at a whiteboard working out a building's height with tangent, next to a laptop
+// Shapes inside <g class="ink"> get the hand-drawn wobble and ink stroke automatically.
+import Sketch from '../components/sketch/Sketch.astro';
+---
+<Sketch viewBox="0 0 440 340" label="Sketch: a smiling stick figure at a whiteboard working out a building's height with tangent, next to a laptop">
+<g class="ink">
+<rect x="150" y="30" width="270" height="190" rx="6" fill="#FFFFFF"/>
+<path d="M200 190 V90 H250 V190"/><path d="M215 110 h20 M215 130 h20 M215 150 h20"/>
+<path d="M380 190 L250 90" stroke-dasharray="6 7"/><path d="M350 190 a30 30 0 0 0 -6 -18"/>
+<path d="M170 190 H400"/>
+<circle cx="70" cy="120" r="28" fill="#FFE38F"/>
+<path d="M70 148 V250 M70 175 L35 215 M70 175 L150 120 M70 250 L48 310 M70 250 L94 310"/>
+<path d="M60 128 Q70 138 80 128"/>
+<path d="M300 300 h110 l-10 -60 h-90 z" fill="#FFFFFF"/><path d="M290 300 h130"/>
+</g>
+<circle cx="61" cy="114" r="3" fill="#1E1E1E"/><circle cx="79" cy="114" r="3" fill="#1E1E1E"/>
+<text x="300" y="70" font-size="22" fill="#1E1E1E">tan θ = h / d</text>
+<text x="330" y="212" font-size="18" fill="#B4410F">θ</text>
+<text x="10" y="40" font-size="20" fill="#B4410F">that's me :)</text>
+<text x="300" y="232" font-size="16" fill="#4A4238">+ the laptop</text>
+</Sketch>

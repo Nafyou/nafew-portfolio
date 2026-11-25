@@ -1,0 +1,16 @@
+---
+// The result line on a job, project or teaching card: a handwritten label + a highlighter swipe,
+// so someone skimming the page lands on outcomes first.
+interface Props { text: string; label?: string; edit?: Record<string, string> }
+const { text, label = 'result', edit = {} } = Astro.props;
+---
+<p class="impact"><span class="label hand">{label} →</span> <mark {...edit}>{text}</mark></p>
+<style>
+  .impact { margin: 4px 0 18px; max-width: 760px; font-weight: 700; color: var(--ink); line-height: 1.55; }
+  .label { color: var(--accent); font-size: 19px; font-weight: 400; margin-right: 2px; }
+  mark {
+    background: linear-gradient(transparent 38%, var(--highlighter) 38%, var(--highlighter) 92%, transparent 92%);
+    color: inherit; padding: 0 2px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+</style>

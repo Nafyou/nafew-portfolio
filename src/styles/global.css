@@ -1,0 +1,83 @@
+/* ── Design tokens: change the whole look from here ───────────── */
+:root {
+  --paper: #FBF7EF;      /* page background */
+  --card: #FFFDF8;       /* card background */
+  --ink: #1E1E1E;        /* text + sketch lines */
+  --ink-soft: #4A4238;   /* body text */
+  --ink-mute: #6B6052;   /* small labels */
+  --line: #E8DCC6;       /* soft borders */
+  --accent: #B4410F;     /* burnt orange */
+  --accent-dark: #8A300A;
+  --night: #2B231C;      /* dark sections */
+  --night-text: #DDD3C4;
+  --sun: #FFC94D;        /* bright yellow */
+  --highlighter: #FFE38F;/* sketch fill yellow */
+
+  --font-body: 'Nunito', system-ui, sans-serif;
+  --font-hand: 'Kalam', 'Comic Sans MS', cursive;
+
+  --wrap: 1120px;
+  --radius: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+h1, h2, h3 { font-weight: 800; line-height: 1.15; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img, svg { max-width: 100%; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 32px; }
+.hand { font-family: var(--font-hand); }
+.kicker { font-family: var(--font-hand); font-size: 22px; color: var(--accent); margin-bottom: 4px; }
+.lede { font-size: 18px; color: var(--ink-soft); max-width: 720px; }
+.muted { color: var(--ink-soft); }
+
+.card { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 32px; }
+.card--ink { border-color: var(--ink); }
+
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+  border-radius: 12px; font-weight: 800; text-decoration: none; font: inherit; font-weight: 800;
+  border: 2px solid var(--ink); cursor: pointer;
+}
+.btn--dark { background: var(--ink); color: var(--paper); }
+.btn--dark:hover { color: var(--paper); background: #000; }
+.btn--light { background: transparent; color: var(--ink); }
+.btn--sun { background: var(--highlighter); color: var(--ink); }
+
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+
+/* ── Sketches ─────────────────────────────────────────────────── */
+.sketch { width: 100%; height: auto; display: block; }
+.sketch .ink {
+  fill: none; stroke: var(--ink); stroke-width: 3;
+  stroke-linecap: round; stroke-linejoin: round;
+  filter: url(#sketchy);
+}
+.sketch text { font-family: var(--font-hand); }
+
+/* ── Article prose (Markdown) ─────────────────────────────────── */
+.prose { font-size: 19px; line-height: 1.7; }
+.prose > * + * { margin-top: 20px; }
+.prose h2 { font-size: 30px; margin-top: 40px; }
+.prose .sketch { margin: 28px 0; }
+.prose ul, .prose ol { padding-left: 22px; }
+
+@media (max-width: 640px) {
+  .wrap { padding-inline: 20px; }
+  .card { padding: 22px; }
+  .prose { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

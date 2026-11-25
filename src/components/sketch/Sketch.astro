@@ -1,0 +1,15 @@
+---
+/**
+ * Wrapper for every hand-drawn sketch.
+ *  - viewBox: the drawing's coordinate space, e.g. "0 0 1000 300"
+ *  - label:   what the picture shows, for screen readers (required — write it like alt text)
+ *
+ * Put shapes inside <g class="ink"> to get the ink stroke + hand-drawn wobble.
+ * Put <text> outside that group so letters stay crisp.
+ */
+interface Props { viewBox: string; label: string; class?: string }
+const { viewBox, label, class: className } = Astro.props;
+---
+<svg class:list={['sketch', className]} viewBox={viewBox} role="img" aria-label={label}>
+  <slot />
+</svg>

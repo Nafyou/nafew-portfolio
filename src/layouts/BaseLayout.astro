@@ -1,0 +1,48 @@
+---
+// Fonts are bundled with the site (no Google Fonts request), so pages load fast and work anywhere.
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/600.css';
+import '@fontsource/nunito/800.css';
+import '@fontsource/kalam/400.css';
+import '@fontsource/kalam/700.css';
+import '../styles/global.css';
+import { site } from '../site.config.ts';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SketchFilter from '../components/sketch/SketchFilter.astro';
+import InlineEditor from '../components/dev/InlineEditor.astro';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article' }
+const { title, description = site.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} — notes`} href={`${import.meta.env.BASE_URL}rss.xml`} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <SketchFilter />
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    {import.meta.env.DEV && <InlineEditor />}
+  </body>
+</html>
+<style>
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; z-index: 10; }
+  .skip:focus { left: 8px; }
+</style>

@@ -1,0 +1,24 @@
+---
+import { site } from '../site.config.ts';
+const base = import.meta.env.BASE_URL;
+const home = base;
+const nav = [
+  { href: `${home}#experience`, label: 'Experience' },
+  { href: `${home}#now`, label: 'Small businesses' },
+  { href: `${home}#teaching`, label: 'Teaching' },
+  { href: `${base}notes/`, label: 'Notes' },
+  { href: `${home}#contact`, label: 'Contact' },
+];
+---
+<header class="wrap site-header">
+  <a class="brand hand" href={home}>{site.name}</a>
+  <nav aria-label="Main">
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+</header>
+<style>
+  .site-header { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  .brand { font-weight: 700; font-size: 26px; color: var(--ink); text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
+  nav a { padding: 6px 0; }
+</style>

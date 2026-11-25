@@ -1,0 +1,32 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { mdxComponents } from './mdx.ts';
+import Impact from './Impact.astro';
+import { edit, editBody } from '../lib/edit.ts';
+interface Props { job: CollectionEntry<'experience'> }
+const { job } = Astro.props;
+const { Content } = await render(job);
+const { company, role, kind, start, end, impact } = job.data;
+
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+const kindLabel = kind === 'full-time' ? '' : kind[0].toUpperCase() + kind.slice(1);
+const range = start ? `${fmt(start)} – ${end ? fmt(end) : 'Present'}` : '';
+const when = [kindLabel, range].filter(Boolean).join(' · ');
+---
+<article class="job card card--ink">
+  <header>
+    <h3><span {...edit(job.filePath, 'company')}>{company}</span> · <span {...edit(job.filePath, 'role')}>{role}</span></h3>
+    {when && <span class="hand when">{when}</span>}
+  </header>
+  {impact && <Impact text={impact} edit={edit(job.filePath, 'impact')} />}
+  <div class="body" {...editBody(job.filePath)}><Content components={mdxComponents} /></div>
+</article>
+<style>
+  .job { margin-bottom: 32px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  h3 { font-size: 26px; }
+  .when { font-size: 19px; color: var(--ink-soft); }
+  .body :global(p) { color: var(--ink-soft); max-width: 760px; margin: 8px 0 16px; }
+  .body :global(p.caption) { color: var(--ink); max-width: 660px; margin: 12px auto; }
+</style>

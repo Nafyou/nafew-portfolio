@@ -1,0 +1,12 @@
+---
+// Renders a sketch from src/sketches/ by its file name: <Sketch name="TeachTangent" />
+// This is what Markdown/MDX files use, so writers never need import lines.
+import { sketches, sketchNames } from '../../sketches/index.ts';
+interface Props { name: string }
+const { name } = Astro.props;
+const Component = sketches[name];
+if (!Component) {
+  throw new Error(`No sketch called "${name}". Available: ${sketchNames.join(', ')}`);
+}
+---
+<Component />

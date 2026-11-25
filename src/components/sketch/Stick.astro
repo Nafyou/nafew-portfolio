@@ -1,0 +1,54 @@
+---
+/**
+ * A reusable stick figure. Use it INSIDE <g class="ink"> in a sketch.
+ *
+ *   <Stick x={120} y={110} mood="happy" arms="wave" />
+ *
+ * x, y   centre of the head (in the sketch's viewBox units)
+ * size   1 = normal (head radius 22, about 200 units tall)
+ * mood   happy | sad | angry | sleepy | cool | neutral
+ * arms   down | up | wave | point-right | point-left | crossed | hold-right
+ * fill   head colour (defaults to highlighter yellow)
+ */
+interface Props {
+  x: number; y: number; size?: number;
+  mood?: 'happy' | 'sad' | 'angry' | 'sleepy' | 'cool' | 'neutral';
+  arms?: 'down' | 'up' | 'wave' | 'point-right' | 'point-left' | 'crossed' | 'hold-right';
+  fill?: string;
+}
+const { x, y, size = 1, mood = 'happy', arms = 'down', fill = '#FFE38F' } = Astro.props;
+
+// Coordinates are relative to the head centre (0,0).
+const shoulder = 50, hip = 100, foot = 160;
+const armPaths: Record<string, string> = {
+  'down':        `M0 ${shoulder} L-30 ${shoulder + 32} M0 ${shoulder} L30 ${shoulder + 32}`,
+  'up':          `M0 ${shoulder} L-45 ${shoulder - 45} M0 ${shoulder} L45 ${shoulder - 45}`,
+  'wave':        `M0 ${shoulder} L-30 ${shoulder + 32} M0 ${shoulder} L40 ${shoulder - 45}`,
+  'point-right': `M0 ${shoulder} L-30 ${shoulder + 32} M0 ${shoulder} L65 ${shoulder - 8}`,
+  'point-left':  `M0 ${shoulder} L-65 ${shoulder - 8} M0 ${shoulder} L30 ${shoulder + 32}`,
+  'crossed':     `M-22 ${shoulder + 12} L22 ${shoulder + 24} M22 ${shoulder + 12} L-22 ${shoulder + 24}`,
+  'hold-right':  `M0 ${shoulder} L-30 ${shoulder + 32} M0 ${shoulder} L36 ${shoulder + 6}`,
+};
+const mouths: Record<string, string> = {
+  happy: 'M-9 7 Q0 16 9 7', sad: 'M-9 12 Q0 4 9 12', angry: 'M-9 12 Q0 5 9 12',
+  sleepy: 'M-5 10 h10', cool: 'M-9 8 Q0 15 9 8', neutral: 'M-8 9 h16',
+};
+---
+<g transform={`translate(${x} ${y}) scale(${size})`}>
+  <circle cx="0" cy="0" r="22" fill={fill} />
+  <path d={mouths[mood]} />
+  {mood === 'angry' && <path d="M-12 -10 L-4 -6 M12 -10 L4 -6" />}
+  {mood === 'sleepy' && <path d="M-11 -4 h7 M4 -4 h7" />}
+  <path d={`M0 22 V${hip} ${armPaths[arms]} M0 ${hip} L-20 ${foot} M0 ${hip} L20 ${foot}`} />
+</g>
+{mood === 'cool' ? (
+  <g transform={`translate(${x} ${y}) scale(${size})`} style="filter:none">
+    <rect x="-15" y="-9" width="12" height="7" fill="#1E1E1E" stroke="none" />
+    <rect x="3" y="-9" width="12" height="7" fill="#1E1E1E" stroke="none" />
+  </g>
+) : mood !== 'sleepy' && (
+  <g transform={`translate(${x} ${y}) scale(${size})`} style="filter:none">
+    <circle cx="-7" cy="-5" r="3" fill="#1E1E1E" stroke="none" />
+    <circle cx="7" cy="-5" r="3" fill="#1E1E1E" stroke="none" />
+  </g>
+)}

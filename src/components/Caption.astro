@@ -1,0 +1,8 @@
+---
+// A handwritten line between sketches. In MDX: <Caption>It seems silly… it **becomes important.**</Caption>
+---
+<p class="caption hand"><slot /></p>
+<style>
+  .caption { margin: 12px auto; max-width: 660px; text-align: center; font-size: 22px; line-height: 1.4; color: var(--ink); }
+  .caption :global(strong) { color: var(--accent); }
+</style>

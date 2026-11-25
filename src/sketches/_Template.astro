@@ -1,0 +1,20 @@
+---
+// TEMPLATE — copied by `npm run new:sketch YourSketchName`. Not shown on the site (name starts with "_").
+// 1. Change the label to describe the picture.
+// 2. Draw inside <g class="ink">: use <Stick/> for people, plus rect / circle / path for everything else.
+// 3. Put words in <text> elements OUTSIDE the ink group so they stay crisp.
+import Sketch from '../components/sketch/Sketch.astro';
+import Stick from '../components/sketch/Stick.astro';
+---
+<Sketch viewBox="0 0 1000 300" label="Sketch: describe what this picture shows">
+  <g class="ink">
+    <Stick x={150} y={100} mood="happy" arms="point-right" />
+    <rect x="260" y="70" width="220" height="140" rx="10" fill="#FFFFFF" />
+    <path d="M520 40 V280" stroke-dasharray="8 10" stroke="#868E96" />
+    <Stick x={700} y={100} mood="cool" arms="up" />
+    <Stick x={860} y={100} mood="sad" arms="crossed" fill="#FFFFFF" />
+  </g>
+  <text x="40" y="40" font-size="22" fill="#B4410F">before…</text>
+  <text x="560" y="40" font-size="22" fill="#B4410F">…after</text>
+  <text x="290" y="150" font-size="22" fill="#1E1E1E">your idea here</text>
+</Sketch>

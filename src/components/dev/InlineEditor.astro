@@ -1,0 +1,142 @@
+---
+// Dev-only inline editor: the page half. BaseLayout includes this only under `npm run dev`.
+// Click "✎ Edit", click any outlined text, type, then click away (or press Enter) to save.
+// Esc cancels. Saves go to the source file via src/integrations/inline-editor.mjs.
+---
+<button type="button" class="ie-toggle" aria-pressed="false">✎ Edit</button>
+<div class="ie-toast" role="status" aria-live="polite"></div>
+
+<script>
+  const KEY = 'inline-editor:on';
+  const toggle = document.querySelector<HTMLButtonElement>('.ie-toggle')!;
+  const toast = document.querySelector<HTMLDivElement>('.ie-toast')!;
+  const BODY_BLOCKS = 'p, h2, h3, h4, li';
+
+  let toastTimer: number | undefined;
+  function say(msg: string, bad = false) {
+    toast.textContent = msg;
+    toast.classList.toggle('bad', bad);
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('show'), bad ? 6000 : 2200);
+  }
+  const pending = sessionStorage.getItem('inline-editor:toast');
+  if (pending) { sessionStorage.removeItem('inline-editor:toast'); say(pending); }
+
+  // Editable things: tagged fields, plus text blocks inside tagged Markdown bodies.
+  function editables(): HTMLElement[] {
+    const fields = [...document.querySelectorAll<HTMLElement>('[data-edit]')];
+    const blocks = [...document.querySelectorAll<HTMLElement>('[data-edit-body]')].flatMap((body) =>
+      [...body.querySelectorAll<HTMLElement>(BODY_BLOCKS)].filter((el) =>
+        !el.closest('svg, form, [data-edit]') && !el.querySelector(BODY_BLOCKS) && el.textContent!.trim()));
+    blocks.forEach((el) => (el.dataset.editBlock = el.closest<HTMLElement>('[data-edit-body]')!.dataset.editBody));
+    return [...fields, ...blocks];
+  }
+
+  // Rich text (bold, italic, links) → Markdown, or → minimal HTML for JSON fields that allow it.
+  function serialize(node: Node, mode: 'md' | 'html'): string {
+    let out = '';
+    node.childNodes.forEach((n) => {
+      if (n.nodeType === Node.TEXT_NODE) { out += n.textContent; return; }
+      if (!(n instanceof HTMLElement)) return;
+      const inner = serialize(n, mode);
+      const tag = n.tagName;
+      if (tag === 'BR') out += ' ';
+      else if (tag === 'STRONG' || tag === 'B') out += mode === 'md' ? `**${inner}**` : `<strong>${inner}</strong>`;
+      else if (tag === 'EM' || tag === 'I') out += mode === 'md' ? `*${inner}*` : `<em>${inner}</em>`;
+      else if (tag === 'A' && mode === 'md') out += `[${inner}](${n.getAttribute('href')})`;
+      else out += inner;
+    });
+    out = out.replace(/\u00a0/g, ' ');
+    // Markdown re-curls quotes when it renders, so keep the source files in plain quotes.
+    return mode === 'md' ? out.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"') : out;
+  }
+
+  async function save(el: HTMLElement, original: string) {
+    let payload: Record<string, string>;
+    if (el.dataset.edit) {
+      const [file, path] = el.dataset.edit.split('::');
+      const value = el.hasAttribute('data-edit-html') ? serialize(el, 'html').trim() : el.innerText.replace(/\s+/g, ' ').trim();
+      payload = { kind: 'field', file, path, value };
+    } else {
+      payload = { kind: 'block', file: el.dataset.editBlock!, oldText: original, newMarkdown: serialize(el, 'md') };
+    }
+    try {
+      const res = await fetch('/__inline-edit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error);
+      sessionStorage.setItem('inline-editor:toast', `Saved to ${out.file}`);
+      say(`Saved to ${out.file}`);
+    } catch (err) {
+      say(String((err as Error).message || err), true);
+    }
+  }
+
+  let active: HTMLElement | null = null;
+  let snapshot = { html: '', text: '' };
+
+  function begin(el: HTMLElement) {
+    if (active === el) return;
+    active?.blur();
+    active = el;
+    snapshot = { html: el.innerHTML, text: el.innerText.replace(/\s+/g, ' ').trim() };
+    const rich = el.dataset.editBlock !== undefined || el.hasAttribute('data-edit-html');
+    el.setAttribute('contenteditable', rich ? 'true' : 'plaintext-only');
+    el.focus();
+  }
+  function end(el: HTMLElement, keep: boolean) {
+    el.removeAttribute('contenteditable');
+    if (active === el) active = null;
+    if (!keep) { el.innerHTML = snapshot.html; return; }
+    const now = el.innerText.replace(/\s+/g, ' ').trim();
+    if (now !== snapshot.text || el.innerHTML !== snapshot.html) save(el, snapshot.text);
+  }
+
+  function setOn(on: boolean) {
+    document.body.classList.toggle('ie-on', on);
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? '✓ Done editing' : '✎ Edit';
+    localStorage.setItem(KEY, on ? '1' : '');
+    editables().forEach((el) => el.classList.toggle('ie-editable', on));
+  }
+  toggle.addEventListener('click', () => setOn(!document.body.classList.contains('ie-on')));
+  setOn(!!localStorage.getItem(KEY));
+
+  // While editing, clicks on text edit it instead of following links.
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('ie-on')) return;
+    const el = (e.target as HTMLElement).closest<HTMLElement>('.ie-editable');
+    if (!el) return;
+    e.preventDefault();
+    begin(el);
+  }, true);
+  document.addEventListener('focusout', (e) => {
+    const el = e.target as HTMLElement;
+    if (el.classList?.contains('ie-editable') && el.hasAttribute('contenteditable')) end(el, true);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!active) return;
+    if (e.key === 'Escape') { e.preventDefault(); const el = active; end(el, false); el.blur(); }
+    else if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); active.blur(); }
+  });
+</script>
+
+<style is:inline>
+  .ie-toggle {
+    position: fixed; right: 18px; bottom: 18px; z-index: 1000;
+    font: 700 15px/1 var(--font-body); padding: 12px 16px; border-radius: 999px;
+    background: var(--ink); color: var(--paper); border: 2px solid var(--ink); cursor: pointer;
+    box-shadow: 0 6px 20px rgb(0 0 0 / .18);
+  }
+  .ie-on .ie-toggle { background: var(--highlighter); color: var(--ink); }
+  .ie-toast {
+    position: fixed; right: 18px; bottom: 72px; z-index: 1000; max-width: 380px;
+    background: var(--card); border: 2px solid var(--ink); border-radius: 12px; padding: 10px 14px;
+    font: 600 14px/1.4 var(--font-body); opacity: 0; transform: translateY(6px); transition: .2s; pointer-events: none;
+  }
+  .ie-toast.show { opacity: 1; transform: none; }
+  .ie-toast.bad { border-color: #E03131; color: #A61E1E; }
+  .ie-on .ie-editable { cursor: text; border-radius: 4px; outline: 1.5px dashed transparent; outline-offset: 3px; transition: outline-color .12s; }
+  .ie-on .ie-editable:hover { outline-color: var(--accent); }
+  .ie-on .ie-editable[contenteditable] { outline: 2px solid var(--accent); background: rgb(255 227 143 / .35); }
+</style>

@@ -1,0 +1,19 @@
+---
+// a stick figure looks up at a building; knowing the angle and the distance, tangent gives the building's height
+// Shapes inside <g class="ink"> get the hand-drawn wobble and ink stroke automatically.
+import Sketch from '../components/sketch/Sketch.astro';
+---
+<Sketch viewBox="0 0 640 340" label="Sketch: a stick figure looks up at a building; knowing the angle and the distance, tangent gives the building's height">
+<g class="ink">
+<rect x="430" y="40" width="120" height="260" fill="#FFFFFF"/><path d="M455 70 h20 M505 70 h20 M455 110 h20 M505 110 h20 M455 150 h20 M505 150 h20 M455 190 h20 M505 190 h20 M455 230 h20 M505 230 h20"/>
+<path d="M20 300 H620"/>
+<circle cx="90" cy="190" r="20" fill="#FFE38F"/><path d="M90 210 V255 M90 225 L70 245 M90 225 L110 245 M90 255 L75 300 M90 255 L105 300 M82 196 Q90 203 98 196"/>
+<path d="M100 188 L430 40 M100 188 H220" stroke-dasharray="7 8"/>
+<path d="M160 188 A60 60 0 0 0 155 163" stroke="#B4410F"/>
+<path d="M100 322 H430 M110 314 L100 322 L110 330 M420 314 L430 322 L420 330 M580 40 V300 M572 40 H588 M572 300 H588"/>
+</g>
+<text x="168" y="182" font-size="20" fill="#B4410F">θ</text>
+<text x="258" y="316" font-size="20" fill="#1E1E1E">d</text>
+<text x="594" y="176" font-size="22" fill="#1E1E1E">h</text>
+<text x="130" y="70" font-size="28" fill="#1E1E1E">tan θ = h / d</text>
+</Sketch>

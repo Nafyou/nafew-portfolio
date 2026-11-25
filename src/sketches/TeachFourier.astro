@@ -1,0 +1,19 @@
+---
+// a messy wave equals three simple waves added together, and the same math helps keep a bridge standing
+// Shapes inside <g class="ink"> get the hand-drawn wobble and ink stroke automatically.
+import Sketch from '../components/sketch/Sketch.astro';
+---
+<Sketch viewBox="0 0 1000 300" label="Sketch: a messy wave equals three simple waves added together, and the same math helps keep a bridge standing">
+<g class="ink">
+<path d="M30 150 C 60 60, 90 220, 120 120 S 170 60, 200 170 S 250 220, 280 110 S 320 140, 340 150" stroke="#B4410F"/>
+<path d="M420 70 Q445 40 470 70 T520 70 T570 70 T620 70 T670 70"/>
+<path d="M420 150 Q432 132 445 150 T470 150 T495 150 T520 150 T545 150 T570 150 T595 150 T620 150 T645 150 T670 150"/>
+<path d="M420 230 Q437 214 453 230 T487 230 T520 230 T553 230 T587 230 T620 230 T653 230"/>
+<path d="M720 230 H980 M740 230 Q850 120 960 230 M780 230 V190 M820 230 V168 M850 230 V164 M880 230 V168 M920 230 V190"/>
+</g>
+<text x="360" y="162" font-size="40" fill="#1E1E1E">=</text>
+<text x="535" y="118" font-size="28" fill="#1E1E1E">+</text><text x="535" y="198" font-size="28" fill="#1E1E1E">+</text>
+<text x="30" y="40" font-size="21" fill="#1E1E1E">any messy wave…</text>
+<text x="420" y="285" font-size="21" fill="#1E1E1E">…is simple waves added up</text>
+<text x="715" y="285" font-size="21" fill="#B4410F">…and keeps bridges up</text>
+</Sketch>
