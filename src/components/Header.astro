@@ -45,7 +45,18 @@ const nav = [
   .site-header { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
   @supports (animation-timeline: scroll(root block)) {
     @media (prefers-reduced-motion: no-preference) {
-      .site-header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: #ae773e; transform-origin: left; pointer-events: none; animation: reading-progress linear both; animation-timeline: scroll(root block); }
+      .site-header::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: #ae773e;
+        transform-origin: left;
+        pointer-events: none;
+        animation: reading-progress auto linear both;
+        /* Keep the timeline separate when the production CSS is minified. */
+        animation-timeline: var(--reading-timeline, scroll(root block));
+      }
       @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     }
   }
