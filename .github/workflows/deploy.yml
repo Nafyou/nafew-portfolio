@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ASTRO_BASE_PATH: /nafew-portfolio
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

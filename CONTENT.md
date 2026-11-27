@@ -5,7 +5,7 @@ For the **full text in one document**, run `npm run content:export` and open `CO
 
 ## The story the site tells
 
-1. **Who I am, with numbers.** I build AI tools for local businesses and classrooms, then teach people to use them. A proof strip of four results sits right under the hero.
+1. **Who I am.** “I’m a software engineer and a teacher.” The introduction names the teams I’ve worked with and the subjects I’ve taught.
 3. **Proof I can ship.** AT&T, Rivr and Prescient, each told as a stick-figure story.
 4. **What I do now.** I win over skeptical small businesses by showing up with something already built, then cover the projects themselves.
 5. **Teaching.** The MCAT agent pipeline, lesson games, the research newsletter, and the "every new tool sounded unnecessary" article with the naming form.

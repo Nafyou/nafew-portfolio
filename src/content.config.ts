@@ -26,7 +26,8 @@ const experience = defineCollection({
   schema: z.object({
     company: z.string(),
     role: z.string(),
-    kind: z.enum(['full-time', 'internship', 'contract', 'part-time']),
+    kind: z.enum(['full-time', 'internship', 'contract', 'part-time']).optional(),
+    contribution: z.string(),
     start: z.string().optional(), // "2023-07-17"
     end: z.string().optional(),   // leave out for "Present"
     impact: z.string().optional(), // one-line result, highlighted under the intro

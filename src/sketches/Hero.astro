@@ -1,22 +1,55 @@
 ---
-// a smiling stick figure at a whiteboard working out a building's height with tangent, next to a laptop
-// Shapes inside <g class="ink"> get the hand-drawn wobble and ink stroke automatically.
 import Sketch from '../components/sketch/Sketch.astro';
 ---
-<Sketch viewBox="0 0 440 340" label="Sketch: a smiling stick figure at a whiteboard working out a building's height with tangent, next to a laptop">
-<g class="ink">
-<rect x="150" y="30" width="270" height="190" rx="6" fill="#FFFFFF"/>
-<path d="M200 190 V90 H250 V190"/><path d="M215 110 h20 M215 130 h20 M215 150 h20"/>
-<path d="M380 190 L250 90" stroke-dasharray="6 7"/><path d="M350 190 a30 30 0 0 0 -6 -18"/>
-<path d="M170 190 H400"/>
-<circle cx="70" cy="120" r="28" fill="#FFE38F"/>
-<path d="M70 148 V250 M70 175 L35 215 M70 175 L150 120 M70 250 L48 310 M70 250 L94 310"/>
-<path d="M60 128 Q70 138 80 128"/>
-<path d="M300 300 h110 l-10 -60 h-90 z" fill="#FFFFFF"/><path d="M290 300 h130"/>
-</g>
-<circle cx="61" cy="114" r="3" fill="#1E1E1E"/><circle cx="79" cy="114" r="3" fill="#1E1E1E"/>
-<text x="300" y="70" font-size="22" fill="#1E1E1E">tan θ = h / d</text>
-<text x="330" y="212" font-size="18" fill="#B4410F">θ</text>
-<text x="10" y="40" font-size="20" fill="#B4410F">that's me :)</text>
-<text x="300" y="232" font-size="16" fill="#4A4238">+ the laptop</text>
+<Sketch class="gesture-sketch" viewBox="0 0 440 340" label="Nafew points to a triangle on a whiteboard to explain how to measure a building’s height using tangent.">
+  <g class="ink">
+    <path d="M153 37 Q272 34 418 38 L416 218 Q283 221 151 217 Z" fill="#fffdf8"/>
+    <path d="M155 218 L150 232 M406 219 L410 231" stroke="#796e5e"/>
+    <path d="M210 182 V93 L250 92 V182" fill="#f1dfb8"/>
+    <path d="M218 106 h8 m7 0 h9 m-24 15 h8 m7 0 h9 m-24 15 h8 m7 0 h9"/>
+    <path d="M186 183 Q291 181 391 184"/>
+    <path d="M250 92 L373 183" stroke-dasharray="5 7"/>
+    <path class="chalk-angle" pathLength="1" d="M346 183 Q346 173 351 167" stroke="#a44d28"/>
+    <path d="M50 111 Q54 91 76 93 Q97 94 101 113 Q102 134 85 144 Q62 150 51 133 Q46 124 50 111Z" fill="#ffe39a"/>
+    <path d="M67 145 Q67 175 74 199 L68 236 M68 236 L46 288 l-9 2 M68 236 Q80 254 93 276 l14 1"/>
+    <path d="M70 170 Q51 179 45 199 l13 15"/>
+    <g class="pointing-arm">
+      <path d="M70 169 Q95 178 106 163 L142 136 l10 -2"/>
+      <path d="M142 136 l-2 -6"/>
+    </g>
+    <path d="M73 131 Q82 136 90 125"/>
+    <path d="M47 104 Q53 93 62 93 M53 98 Q58 87 69 89"/>
+    <path d="M45 63 q12 4 17 18 m-6 -4 7 6 1 -8" stroke="#956544" stroke-width="2"/>
+    <path d="M270 251 l80 -2 5 44 -87 2 z" fill="#fffdf8"/>
+    <path d="M268 295 l-19 10 100 1 6 -13" fill="#e9ddc9"/>
+    <path d="M282 265 l7 5 -7 5 m13 0 h12" stroke="#8b7160" stroke-width="2"/>
+  </g>
+  <g fill="#302a24">
+    <circle cx="76" cy="114" r="2.7"/><circle cx="91" cy="112" r="2.7"/>
+  </g>
+  <text x="13" y="54" font-size="20" fill="#984323" transform="rotate(-5 13 54)">that's me :)</text>
+  <text x="274" y="74" font-size="20">tan θ = h / d</text>
+  <g font-size="16" fill="#854024">
+    <text x="195" y="141">h</text>
+    <text x="305" y="202">d</text>
+    <text x="329" y="176">θ</text>
+  </g>
 </Sketch>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.gesture-played) .pointing-arm {
+      transform-origin: 70px 169px;
+      animation: pointing-arm 1.65s ease-in-out;
+    }
+    :global(.gesture-played) .chalk-angle {
+      stroke-dasharray: 1;
+      animation: chalk-in .55s .45s ease-out backwards;
+    }
+    @keyframes chalk-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes pointing-arm {
+      0% { transform: rotate(16deg); }
+      34%, 70% { transform: rotate(-6deg); }
+    }
+  }
+</style>

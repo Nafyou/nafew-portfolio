@@ -13,3 +13,18 @@ const { viewBox, label, class: className } = Astro.props;
 <svg class:list={['sketch', className]} viewBox={viewBox} role="img" aria-label={label}>
   <slot />
 </svg>
+
+<script>
+  const sketches = document.querySelectorAll('svg.gesture-sketch');
+  if (sketches.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 0.45) {
+          entry.target.classList.add('gesture-played');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.45 });
+    sketches.forEach((sketch) => observer.observe(sketch));
+  }
+</script>

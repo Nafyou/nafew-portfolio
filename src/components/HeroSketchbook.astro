@@ -1,0 +1,64 @@
+---
+import SketchByName from './sketch/SketchByName.astro';
+import { noteUrl } from '../lib/content';
+
+interface Props { openingSketch: string }
+const { openingSketch } = Astro.props;
+const pages = [
+  { id: 'shop', tab: 'Shop counter', sketch: openingSketch, link: 'Building for my neighbors', href: '#now' },
+  { id: 'class', tab: 'Classroom', sketch: 'Hero', link: 'Why I love teaching', href: noteUrl('why-i-love-teaching') },
+  { id: 'book', tab: 'Bookshelf', sketch: 'EngineerEncyclopedia', link: 'My dad’s encyclopedia', href: noteUrl('why-i-became-an-engineer') },
+];
+---
+<div class="desk-scene">
+  <div class="computer">
+    <fieldset class="screen">
+      <legend class="visually-hidden">Choose a sketchbook page</legend>
+      <div class="sheets">
+        {pages.map((page, index) => (
+          <>
+            <input class="visually-hidden" type="radio" id={`sketch-${page.id}`} name="sketchbook-page"
+              checked={index === 0} aria-controls={`page-${page.id}`} />
+            <label class="tab hand" for={`sketch-${page.id}`}>{page.tab}</label>
+            <div class="page" id={`page-${page.id}`}>
+              <div class="drawing"><SketchByName name={page.sketch} /></div>
+              <a class="story-link" href={page.href}>{page.link} <span aria-hidden="true">↗</span></a>
+            </div>
+          </>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+  <div class="computer-base" aria-hidden="true"><span></span></div>
+</div>
+
+<style>
+  .desk-scene { position: relative; width: 100%; padding: 0 3% 18px; }
+  .desk-scene::before { content: ''; position: absolute; inset: auto 0 19px; height: 28%; border-radius: 50%; background: #6244261f; filter: blur(16px); }
+  .desk-scene::after { content: ''; position: absolute; left: -2%; right: -2%; bottom: 0; height: 1px; background: #c3b49b; }
+  .computer { position: relative; padding: 20px clamp(10px, 1.3vw, 16px) 12px; border: 1px solid #253b31; border-radius: 16px 16px 7px 7px; background: linear-gradient(145deg, #667b68, #394f43 84%); box-shadow: inset 0 0 0 1px #ffffff3b, 4px 3px 0 #31443a, 9px 14px 22px #3f2e2130; transform: perspective(1300px) rotateY(-4deg); transform-origin: center bottom; }
+  .computer::before { content: ''; position: absolute; width: 5px; height: 5px; border-radius: 50%; top: 7px; left: calc(50% - 2px); background: #283b32; box-shadow: inset 1px 1px #98ac964f; }
+  .screen { min-width: 0; padding: 0; margin: 0; border: 1px solid #293d33; border-radius: 5px; background: var(--card); overflow: hidden; }
+  .visually-hidden { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .tab { grid-row: 1; display: grid; place-items: center; padding: 9px 6px 7px; min-height: 44px; border-bottom: 1px solid var(--line); background: #eee6d8; color: var(--ink-soft); cursor: pointer; text-align: center; line-height: 1.3; font-size: 16px; }
+  .tab:hover { color: var(--accent-dark); }
+  input:checked + .tab { background: var(--card); border-bottom-color: var(--card); color: var(--ink); box-shadow: inset 0 3px var(--accent); }
+  input:focus-visible + .tab { outline: 3px solid var(--accent); outline-offset: -3px; z-index: 1; }
+  .page { display: none; grid-column: 1 / -1; grid-row: 2; padding: 10px clamp(12px, 2vw, 24px) 12px; }
+  input:checked + .tab + .page { display: block; }
+  .drawing { aspect-ratio: 1.63; }
+  .drawing :global(svg) { height: 100%; }
+  .story-link { display: block; padding: 10px 0 6px; min-height: 44px; border-top: 1px solid var(--line); font-family: var(--font-serif); font-size: 17px; line-height: 1.4; text-decoration-color: #9a432875; }
+  .computer-base { height: 25px; margin: -1px -3% 0; position: relative; background: linear-gradient(#c0c4af, #e0ddc4 76%, #8b9885 78%); border-bottom: 1px solid #526752; border-radius: 2px 2px 42% 42%; clip-path: polygon(7% 0, 93% 0, 100% 72%, 96% 100%, 4% 100%, 0 72%); }
+  .computer-base span { display: block; width: 24%; height: 6px; margin: 0 auto; border: 1px solid #818d80; border-top: 0; border-radius: 0 0 7px 7px; }
+  @media (prefers-reduced-motion: no-preference) {
+    input:checked + .tab + .page .drawing { animation: set-down .33s var(--ease); }
+    @keyframes set-down { from { opacity: .55; transform: translateY(4px); } }
+  }
+  @media (max-width: 430px) {
+    .tab { padding-inline: 4px; font-size: 15px; }
+    .page { padding-inline: 10px; }
+    .story-link { font-size: 16px; }
+  }
+</style>

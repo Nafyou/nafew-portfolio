@@ -1,24 +1,70 @@
 ---
 import { site } from '../site.config.ts';
 const base = import.meta.env.BASE_URL;
-const home = base;
 const nav = [
-  { href: `${home}#experience`, label: 'Experience' },
-  { href: `${home}#now`, label: 'Small businesses' },
-  { href: `${home}#teaching`, label: 'Teaching' },
-  { href: `${base}notes/`, label: 'Notes' },
-  { href: `${home}#contact`, label: 'Contact' },
+  { href: `${base}#experience`, label: 'Experience' },
+  { href: `${base}#now`, label: 'Local work' },
+  { href: `${base}#teaching`, label: 'Teaching' },
+  { href: `${base}notes/`, label: 'Writing' },
+  { href: `${base}resume/`, label: 'Résumé' },
+  { href: `${base}#contact`, label: 'Contact' },
 ];
 ---
-<header class="wrap site-header">
-  <a class="brand hand" href={home}>{site.name}</a>
-  <nav aria-label="Main">
-    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
-  </nav>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand hand" href={base}><img src={`${base}favicon.svg`} alt="" width="27" height="27" />{site.name}</a>
+    <nav class="desktop-nav" aria-label="Main">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      </nav>
+    </details>
+  </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  if (menu) {
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
+    document.addEventListener('pointerdown', (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>
+
 <style>
-  .site-header { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
-  .brand { font-weight: 700; font-size: 26px; color: var(--ink); text-decoration: none; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
-  nav a { padding: 6px 0; }
+  .site-header { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
+  @supports (animation-timeline: scroll(root block)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: #ae773e; transform-origin: left; pointer-events: none; animation: reading-progress linear both; animation-timeline: scroll(root block); }
+      @keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    }
+  }
+  .header-inner { min-height: 72px; display: flex; gap: 20px; justify-content: space-between; align-items: center; }
+  .brand { display: inline-flex; gap: 9px; align-items: center; font-weight: 700; font-size: 24px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .desktop-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; font-size: 15px; }
+  nav a { padding: 8px 0; color: var(--ink-soft); text-decoration-color: #bfb29b; }
+  nav a:hover, nav a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+  .mobile-menu { display: none; }
+  @media (max-width: 800px) {
+    .header-inner { min-height: 64px; }
+    .brand { font-size: 22px; }
+    .desktop-nav { display: none; }
+    .mobile-menu { display: block; }
+    .mobile-menu summary { min-height: 44px; display: flex; gap: 8px; align-items: center; color: var(--ink); font-weight: 600; text-decoration: none; list-style: none; }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-menu summary::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+    .mobile-menu[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    .mobile-menu nav { position: absolute; top: 100%; left: 0; right: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; padding: 12px 20px 18px; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 12px 20px #30261c12; }
+    .mobile-menu nav a { min-height: 44px; display: flex; align-items: center; }
+  }
 </style>

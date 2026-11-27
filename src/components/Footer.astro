@@ -12,17 +12,17 @@ import { edit } from '../lib/edit.ts';
     <div class="links">
       <a href={`mailto:${site.email}`}><strong>{site.email}</strong></a>
       <a href={site.links.linkedin}>LinkedIn</a>
-      <a href={site.links.github}>GitHub</a>
+      {site.links.github && <a href={site.links.github}>GitHub</a>}
       <a href={`${import.meta.env.BASE_URL}rss.xml`}>RSS for new notes</a>
     </div>
   </div>
 </footer>
 <style>
-  .site-footer { background: var(--night); color: var(--paper); margin-top: 40px; }
-  .inner { padding-block: 80px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; }
+  .site-footer { background: var(--night); color: var(--paper); border-top: 3px solid #b98b53; }
+  .inner { padding-block: var(--section-space); display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end; }
   .pitch { flex: 1 1 480px; }
-  h2 { font-size: 44px; line-height: 1.1; margin-bottom: 12px; }
-  .pitch p { font-size: 18px; color: var(--night-text); }
+  h2 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin-bottom: 12px; }
+  .pitch p { font-size: 18px; color: var(--night-text); max-width: 51ch; }
   .links { display: flex; flex-direction: column; gap: 8px; }
   .links a { color: var(--sun); }
   .links a:hover { color: #fff; }

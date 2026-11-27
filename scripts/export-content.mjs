@@ -34,23 +34,24 @@ const p = (t) => out.push(`${t}\n`);
 h(1, `${site.name} — all site text`);
 p(`_Generated ${new Date().toISOString().slice(0, 10)} by \`npm run content:export\`. Edit the source files listed, not this file._\n`);
 
-h(2, 'Home page'); p('_Source: src/data/home.ts unless noted._\n');
+h(2, 'Home page'); p('_Source: src/data/home.json unless noted._\n');
 h(3, 'Hero'); p(`**${home.hero.kicker}**\n\n**${home.hero.heading}**\n\n${home.hero.blurb}\n\n[sketch: ${home.hero.sketch}]`);
-h(4, 'Proof strip'); home.hero.proof.forEach((x) => p(`- **${x.big}** ${x.small}`));
-h(3, `${home.experience.kicker}: ${home.experience.heading}`); p('_Source: src/content/experience/_\n');
+h(3, home.experience.heading); p('_Source: src/content/experience/_\n');
 for (const j of read('src/content/experience')) {
-  h(4, `${j.meta.company} · ${j.meta.role} (${j.meta.kind}${j.meta.start ? `, ${j.meta.start} → ${j.meta.end || 'present'}` : ''})`);
+  h(4, [j.meta.company, j.meta.role, j.meta.kind, j.meta.start && `${j.meta.start} → ${j.meta.end || 'present'}`].filter(Boolean).join(' · '));
+  p(j.meta.contribution || '');
   p(`_${j.file}_\n\n${j.meta.impact ? `**Result:** ${j.meta.impact}\n\n` : ''}${clean(j.body)}`);
 }
-h(3, `${home.now.kicker}: ${home.now.heading}`); p(home.now.blurb);
+h(3, home.now.heading); p(home.now.blurb);
 home.now.story.forEach((s) => p(`[sketch: ${s.sketch}]\n\n> ${strip(s.caption)}`));
 p('_Project cards — source: src/content/projects/_\n');
 for (const pr of read('src/content/projects')) { h(4, pr.meta.title); p(`_${pr.meta.client} — ${pr.file}_\n\n${pr.body}${pr.meta.impact ? `\n\n**Result:** ${pr.meta.impact}` : ''}`); }
-h(3, `${home.teaching.kicker}: ${home.teaching.heading}`); p(home.teaching.blurb);
+h(3, home.teaching.heading); p(home.teaching.blurb);
 h(4, home.teaching.feature.title); p(home.teaching.feature.intro); p(`**Result:** ${home.teaching.feature.impact}`); home.teaching.feature.steps.forEach((s) => p(`- **${s.name}** ${s.text}`)); p(`**Next:** ${home.teaching.feature.next}`);
 home.teaching.side.forEach((c) => { h(4, c.title); p(c.text); });
-h(3, `${home.notes.kicker}: ${home.notes.heading}`); p('_Cards link to the articles below._');
-h(3, 'Contact'); p(`**${home.contact.heading}**\n\n${home.contact.blurb}\n\n${site.email} · ${site.links.linkedin} · ${site.links.github}`);
+h(3, home.notes.heading); p(home.notes.blurb);
+h(3, home.authorship.heading); home.authorship.paragraphs.forEach(p); p('[sketch: WorkVenn]');
+h(3, 'Contact'); p(`**${home.contact.heading}**\n\n${home.contact.blurb}\n\n${[site.email, site.links.linkedin, site.links.github].filter(Boolean).join(' · ')}`);
 
 h(2, 'Articles'); p('_Source: src/content/notes/ — each becomes /notes/<file-name>/_\n');
 for (const n of read('src/content/notes')) {

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getExperience } from '../lib/content';
+import { site } from '../site.config';
+import { home } from '../data/home';
+const jobs = await getExperience();
+const base = import.meta.env.BASE_URL;
+---
+<BaseLayout title="Résumé">
+  <article class="wrap resume">
+    <p class="kicker">Résumé</p>
+    <h1>{site.name}</h1>
+    <p>{home.hero.heading}</p>
+    <p><a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.links.linkedin}>LinkedIn</a></p>
+    <h2>Experience</h2>
+    {jobs.map(({ id, data }) => <section>
+      <h3>{data.company} · {data.role}</h3>
+      {data.start && <p>{data.start.slice(0,7)} – {data.end?.slice(0,7) || 'Present'}</p>}
+      <p>{data.contribution}</p>
+      {data.impact && <p>{data.impact}</p>}
+      <a href={`${base}#${id}`}>Read about {data.company}</a>
+    </section>)}
+    <h2>Teaching and selected work</h2>
+    <p>{home.teaching.blurb}</p>
+    <p><a href={`${base}#mcat`}>MCAT study material and coverage evaluation</a> · <a href={`${base}#now`}>Tools for neighborhood businesses</a></p>
+  </article>
+</BaseLayout>
+<style>
+  .resume { max-width: 810px; padding-block: 36px; }
+  h1 { font-size: 44px; }
+  h2 { margin-top: 28px; }
+  section { padding-block: 14px; border-bottom: 1px solid var(--line); }
+  p { margin-block: 6px; }
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.skip) { display: none; }
+    .resume { padding: 0; font-size: 11pt; }
+    section { break-inside: avoid; }
+  }
+</style>

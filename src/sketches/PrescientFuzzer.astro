@@ -1,9 +1,9 @@
 ---
-// a sneaky figure tries hidden doors on a small shop; the URL fuzzer checks every door first and a dashboard shows which are exposed; the owner is relieved
+// a sneaky figure tries hidden doors on a small shop; the URL fuzzer checks every door first and a report counts the accessible URLs; the owner is relieved
 // Shapes inside <g class="ink"> get the hand-drawn wobble and ink stroke automatically.
 import Sketch from '../components/sketch/Sketch.astro';
 ---
-<Sketch viewBox="0 0 1040 300" label="Sketch: a sneaky figure tries hidden doors on a small shop; the URL fuzzer checks every door first and a dashboard shows which are exposed; the owner is relieved">
+<Sketch viewBox="0 0 1040 300" label="Sketch: a sneaky figure tries hidden doors on a small shop; the URL fuzzer checks every door first and a report counts the accessible URLs; the owner is relieved">
 <g class="ink">
 <path d="M60 270 V130 H330 V270 Z" fill="#FFFFFF"/><path d="M45 130 L195 60 L345 130 Z" fill="#FFE38F"/>
 <rect x="85" y="190" width="50" height="80" fill="#FFE38F"/><rect x="170" y="190" width="50" height="80" fill="#FFE38F"/><rect x="255" y="190" width="50" height="80" fill="#FFE38F"/>
@@ -12,8 +12,6 @@ import Sketch from '../components/sketch/Sketch.astro';
 <path d="M520 30 V280" stroke-dasharray="8 10" stroke="#868E96"/>
 <circle cx="620" cy="140" r="48" fill="#FFFFFF"/><path d="M654 174 L700 220" stroke-width="8"/>
 <rect x="740" y="60" width="270" height="180" rx="10" fill="#FFFFFF"/><path d="M740 88 H1010"/>
-<path d="M960 120 l12 12 M972 120 l-12 12 M960 160 l12 12 M972 160 l-12 12" stroke="#E03131"/>
-<path d="M960 205 l7 7 l14 -16" stroke="#2F9E44"/>
 <circle cx="570" cy="255" r="16" fill="#FFE38F"/><path d="M562 258 Q570 266 578 258"/>
 </g>
 <text x="92" y="182" font-size="15" fill="#1E1E1E">/admin</text><text x="172" y="182" font-size="15" fill="#1E1E1E">/backup</text><text x="262" y="182" font-size="15" fill="#1E1E1E">/menu</text>
@@ -22,9 +20,8 @@ import Sketch from '../components/sketch/Sketch.astro';
 <text x="20" y="35" font-size="22" fill="#B4410F">attackers try every door…</text>
 <text x="545" y="35" font-size="22" fill="#B4410F">…so we try them first</text>
 <text x="584" y="146" font-size="15" fill="#1E1E1E">URL fuzzer</text>
-<text x="755" y="80" font-size="17" fill="#4A4238">my dashboard</text>
-<text x="760" y="132" font-size="19" fill="#1E1E1E">/admin — exposed</text>
-<text x="760" y="172" font-size="19" fill="#1E1E1E">/backup — exposed</text>
-<text x="760" y="214" font-size="19" fill="#1E1E1E">/menu — fine</text>
+<text x="755" y="80" font-size="17" fill="#4A4238">example report</text>
+<text x="760" y="143" font-size="21" fill="#1E1E1E">accessible URLs</text>
+<g class="ink"><path d="M780 161 l-1 28 M791 160 v30 M802 162 l1 26"/></g>
 <text x="595" y="262" font-size="18" fill="#4A4238">owner sleeps easy</text>
 </Sketch>

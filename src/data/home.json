@@ -1,68 +1,47 @@
 {
   "hero": {
-    "kicker": "hi! engineer · teacher · small-business builder",
-    "heading": "I build AI tools for local businesses and classrooms, then teach people to use them.",
-    "blurb": "Two years as a software engineer at AT&T, internships at a streaming startup and a security company, and 7+ years teaching math, science and code, about ten hours a week. I build the thing, then stay until the people using it can run it without me.",
-    "sketch": "Hero",
-    "proof": [
-      {
-        "big": "$2M+",
-        "small": "in revenue through sites built by the AT&T platform I worked on"
-      },
-      {
-        "big": "58% → 100%",
-        "small": "of official MCAT sample-exam questions covered by my study material"
-      },
-      {
-        "big": "0 → 1000s",
-        "small": "of views for the sushi restaurant sites I built"
-      },
-      {
-        "big": "3,000+ hours",
-        "small": "of teaching over 7+ years: algebra, calculus, bio, chem, neuroscience, Python, JavaScript"
-      }
-    ]
+    "kicker": "Hi, I’m Nafew :)",
+    "heading": "I’m a software engineer and a teacher.",
+    "blurb": "I spent two years building developer tools at AT&T and led K–5 curriculum development at STEM in Action. I’ve taught math, science, and code for over seven years. My internships took me into live streaming at Rivr and security at Prescient.",
+    "sketch": "SharedLaptop"
   },
   "experience": {
-    "kicker": "Professional Experience",
-    "heading": "Where I learned to ship"
+    "heading": "Professional experience"
   },
   "now": {
-    "kicker": "now",
-    "heading": "Building for local businesses",
-    "blurb": "Restaurants, real estate, tax offices, grocery stores. Walk in with a pitch and the pitchforks come up: owners hear from consultants, buyers and outright scammers every week.",
+    "heading": "Building for my neighbors",
+    "blurb": "I build tools for businesses around Woodside, Long Island City, and the Upper East Side. When I walk into a shop, the owner usually has a good reason to be skeptical of someone with a laptop.",
     "story": [
       {
         "sketch": "ShopFirstKnock",
-        "caption": "Fair enough. So instead of pitching, I come back with something <strong>already built</strong>…"
+        "caption": "Fair enough. They’ve got a shop to run."
       },
       {
         "sketch": "ShopSomethingBuilt",
-        "caption": "…and \"more tech overhead?\" turns into \"okay, maybe the <strong>technical credit</strong> AI brings is worth it.\""
+        "caption": "So I come back with something <strong>already built</strong>. It’s easier to talk about what they need when they can try it."
       }
     ]
   },
   "teaching": {
-    "kicker": "Teaching",
-    "heading": "7+ years teaching, and better tools for it",
-    "blurb": "Since I was 18, I've taught or tutored about ten hours almost every week: algebra, calculus, biology, chemistry, neuroscience, and coding in Python and JavaScript. I also design curricula for companies. How well you learn depends mostly on who teaches you, so I build things that help teachers. I work with tutoring centers and with public and private schools.",
+    "heading": "Teaching math, science and code",
+    "blurb": "Since I was 18, I’ve taught or tutored about ten hours almost every week, roughly 3,000 hours and counting. Outside my K–5 curriculum work, I’ve tutored high school and college students in subjects from calculus to neuroscience. I’ve also taught Java, Python and JavaScript and helped students prepare for the GRE. I work with tutoring centers that partner with public and private schools.",
     "feature": {
-      "title": "An MCAT prep pipeline built on three agents",
-      "intro": "I built an MCAT study site that maps every piece of generated material back to the official MCAT content, and back-tested it against the official sample exams.",
-      "impact": "OpenStax textbook outlines alone covered 58% of the questions on the official MCAT sample exams. The generated material covers 100%.",
-      "next": "More varied questions. Tracing how each one levels up from the content underneath it. Then, based on the research, compressing the material into pictures, diagrams and relationships instead of pages of text.",
+      "title": "Building and testing an MCAT study tool",
+      "intro": "I built a study site that maps generated material back to official MCAT topics. I used the first three full-length practice exams (FL1–3) to develop the material and check which questions it covered.",
+      "impact": "On FL1–3, the OpenStax outlines covered material for 58% of the questions. My generated material covered 100% on those same exams. That tells me about coverage on the exams I trained with. How it holds up on fresh questions is still open.",
+      "next": "I want to generate practice questions and draw a graph of the topics so I can see which ideas depend on which. Then I’ll back-test the material on FL4–6.",
       "steps": [
         {
           "name": "Auditor.",
-          "text": "Checks that the material covers every question type and stays compliant."
+          "text": "Checks whether the study material covers the question types on the exam."
         },
         {
           "name": "Question generator.",
-          "text": "Writes new questions from the level-up graph of the concepts, instead of paraphrasing the source."
+          "text": "Planned next step: generate practice questions, with a topic graph to make the prerequisites visible."
         },
         {
           "name": "Storyteller.",
-          "text": "Finds the real stories behind each lesson, who discovered what and how, so ideas stick and students see knowledge doesn't come from nowhere."
+          "text": "I remember a good story long after I forget a list of facts. I use a research agent to find stories that help explain a concept, then a second agent to check the facts."
         }
       ]
     },
@@ -78,11 +57,19 @@
     ]
   },
   "notes": {
-    "kicker": "notes",
-    "heading": "What drives me"
+    "heading": "What drives me",
+    "blurb": "This blog is half technical, half philosophical, half me sharing things I thought were cool :)). I added lots of stick figures to help make things stick <3."
   },
   "contact": {
-    "heading": "Need someone who can build the AI tool and teach people to use it?",
-    "blurb": "I'm looking for roles helping businesses and schools adopt AI. I'd like to hear what you're working on."
+    "heading": "Get in touch",
+    "blurb": "I’m looking for work where I can build AI tools and teach people how to use them. If that sounds like your team, I’d like to hear what you’re working on."
+  },
+  "authorship": {
+    "heading": "Wondering what's AI and what's me?",
+    "paragraphs": [
+      "Fair question. I’d probably be wondering the same thing.",
+      "I drew the original stick figures. AI helped turn that style into new scenes, including the two people sharing a laptop at the top of this page. The experiences, accomplishments, stories, and ideas are mine, and so is much of the original writing.",
+      "I used AI-generated designs as starting points. I marked up screenshots, crossed out things I didn’t like, and moved things around. The background, layout, and fonts came out of that back-and-forth."
+    ]
   }
 }

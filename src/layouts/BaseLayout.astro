@@ -37,12 +37,12 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <a class="skip" href="#main">Skip to content</a>
     <SketchFilter />
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <Footer />
     {import.meta.env.DEV && <InlineEditor />}
   </body>
 </html>
 <style>
-  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; z-index: 10; }
+  .skip { position: fixed; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; z-index: 30; }
   .skip:focus { left: 8px; }
 </style>

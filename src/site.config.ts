@@ -8,14 +8,14 @@ export const site = {
     'I help the businesses and classrooms in my community put AI to work. Software engineer (AT&T, startups), 7+ years of teaching.',
 
   // Your live address once deployed, e.g. 'https://nafew.dev'. Used for the sitemap, RSS and share links.
-  url: 'https://example.com',
+  url: 'https://nafyou.github.io',
   // Leave '' unless hosting under a sub-path (GitHub project pages): e.g. '/portfolio'
   basePath: '',
 
-  email: '[YOUR EMAIL]',
+  email: 'storytechs@gmail.com',
   links: {
-    linkedin: 'https://[YOUR LINKEDIN]',
-    github: 'https://[YOUR GITHUB]',
+    linkedin: 'https://linkedin.com/nafew-mustafa',
+    github: '',
   },
 
   // Where the "help me name them" form sends suggestions.

@@ -9,7 +9,8 @@ import inlineEditor from './src/integrations/inline-editor.mjs';
 export default defineConfig({
   site: site.url,
   // If you host at a sub-path (e.g. username.github.io/portfolio), set base: '/portfolio'.
-  base: site.basePath || '/',
+  base: process.env.ASTRO_BASE_PATH || site.basePath || '/',
+  trailingSlash: 'always',
   // inlineEditor only does anything under `npm run dev`: click-to-edit text that saves to src/.
   integrations: [mdx(), sitemap(), inlineEditor()],
   output: 'static',

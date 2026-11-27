@@ -1,43 +1,51 @@
 /* ── Design tokens: change the whole look from here ───────────── */
 :root {
-  --paper: #FBF7EF;      /* page background */
-  --card: #FFFDF8;       /* card background */
-  --ink: #1E1E1E;        /* text + sketch lines */
-  --ink-soft: #4A4238;   /* body text */
-  --ink-mute: #6B6052;   /* small labels */
-  --line: #E8DCC6;       /* soft borders */
-  --accent: #B4410F;     /* burnt orange */
-  --accent-dark: #8A300A;
-  --night: #2B231C;      /* dark sections */
-  --night-text: #DDD3C4;
-  --sun: #FFC94D;        /* bright yellow */
-  --highlighter: #FFE38F;/* sketch fill yellow */
+  --paper: #faf5eb;
+  --card: #fffdf6;
+  --sand: #f1e7d5;
+  --ink: #28251e;
+  --ink-soft: #4d4438;
+  --ink-mute: #6d5c4a;
+  --line: #dbcbb2;
+  --accent: #9a4328;
+  --accent-dark: #763019;
+  --night: #283b33;
+  --night-text: #e5dfcc;
+  --sun: #ffd995;
+  --highlighter: #ffe39a;
 
+  --font-serif: Charter, 'Iowan Old Style', Georgia, serif;
   --font-body: 'Nunito', system-ui, sans-serif;
   --font-hand: 'Kalam', 'Comic Sans MS', cursive;
 
-  --wrap: 1120px;
+  --wrap: 1160px;
+  --gutter: clamp(20px, 4.5vw, 48px);
+  --section-space: clamp(48px, 8vw, 104px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
   --radius: 18px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
-h1, h2, h3 { font-weight: 800; line-height: 1.15; margin: 0; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.15; margin: 0; }
+h1, h2 { text-wrap: balance; letter-spacing: -.035em; }
 p { margin: 0; }
 a { color: var(--accent); }
+a { text-underline-offset: .2em; }
+summary { cursor: pointer; color: var(--accent-dark); text-decoration: underline; text-underline-offset: .2em; }
 a:hover { color: var(--accent-dark); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 img, svg { max-width: 100%; }
 
-.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 32px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); }
 .hand { font-family: var(--font-hand); }
 .kicker { font-family: var(--font-hand); font-size: 22px; color: var(--accent); margin-bottom: 4px; }
 .lede { font-size: 18px; color: var(--ink-soft); max-width: 720px; }
@@ -76,7 +84,7 @@ img, svg { max-width: 100%; }
 .prose ul, .prose ol { padding-left: 22px; }
 
 @media (max-width: 640px) {
-  .wrap { padding-inline: 20px; }
+  html { scroll-padding-top: 76px; }
   .card { padding: 22px; }
   .prose { font-size: 18px; }
 }

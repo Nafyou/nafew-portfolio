@@ -3,20 +3,24 @@
 // `edit` is this section's key in home.json (e.g. 'teaching'), so its words are click-to-edit under `npm run dev`.
 import { edit as tag } from '../lib/edit.ts';
 import { HOME_FILE } from '../data/home.ts';
-interface Props { id: string; kicker?: string; heading: string; blurb?: string; edit?: string }
-const { id, kicker, heading, blurb, edit } = Astro.props;
+interface Props { id: string; kicker?: string; heading: string; blurb?: string; edit?: string; tone?: 'sand' }
+const { id, kicker, heading, blurb, edit, tone } = Astro.props;
 const t = (field: string) => (edit ? tag(HOME_FILE, `${edit}.${field}`) : {});
 ---
-<section id={id} class="wrap section">
-  {kicker && <p class="kicker" {...t('kicker')}>{kicker}</p>}
-  <h2 {...t('heading')}>{heading}</h2>
-  {blurb && <p class="lede" {...t('blurb')}>{blurb}</p>}
-  <div class="content"><slot /></div>
+<section id={id} class:list={['section', tone]} aria-labelledby={`${id}-heading`}>
+  <div class="wrap">
+    <header class="intro">
+      {kicker && <p class="kicker" {...t('kicker')}>{kicker}</p>}
+      <h2 id={`${id}-heading`} {...t('heading')}>{heading}</h2>
+      {blurb && <p class="lede" {...t('blurb')}>{blurb}</p>}
+    </header>
+    <div class="content"><slot /></div>
+  </div>
 </section>
 <style>
-  .section { padding-top: 88px; padding-bottom: 24px; scroll-margin-top: 16px; }
-  h2 { font-size: 40px; margin-bottom: 16px; }
-  .lede { margin-bottom: 40px; }
-  .content { margin-top: 24px; }
-  @media (max-width: 640px) { h2 { font-size: 32px; } .section { padding-top: 64px; } }
+  .section { padding-block: var(--section-space); border-top: 1px solid var(--line); }
+  .sand { background: var(--sand); }
+  h2 { font-size: clamp(34px, 4.5vw, 54px); }
+  .lede { margin-top: 16px; max-width: 62ch; }
+  .content { margin-top: clamp(28px, 4vw, 50px); }
 </style>

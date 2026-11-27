@@ -1,6 +1,6 @@
 ---
 client: Mar&Mostak · 20-year construction & real estate firm
-title: A leads platform for a business that never sleeps
+title: Handling construction inquiries after hours
 order: 1
 ---
 

@@ -1,0 +1,35 @@
+---
+import Sketch from '../components/sketch/Sketch.astro';
+---
+<Sketch class="gesture-sketch" viewBox="0 0 440 285" label="At a shop counter, the owner works the trackpad and points out an inquiry on the laptop. Nafew leans over to see.">
+  <g class="ink">
+    <!-- Nafew leans in from the far side of the counter. -->
+    <path d="M64 76 C62 56 76 44 94 46 C117 46 126 64 123 83 Q119 105 99 105 Q74 107 64 76Z" fill="#ffe39a"/>
+    <path d="M61 65 q5 -17 19 -18 m-9 5 q4 -11 16 -12 M93 93 q9 5 17 -2"/>
+    <path d="M88 105 Q69 131 52 194 M77 123 Q98 147 108 153 L148 171 m-6 -1 8 4 M66 144 l-22 26 11 23"/>
+    <!-- The owner's apron and reading glasses distinguish the two silhouettes. -->
+    <path d="M298 81 Q294 54 318 44 Q346 35 360 58 Q374 81 354 101 Q336 117 314 105 Q300 98 298 81Z" fill="#fffaf0"/>
+    <path d="M296 69 q-1 -18 10 -22 q4 -15 23 -15 q27 -4 33 28 l-10 -8 q-9 10 -25 9"/>
+    <path d="M292 78 l15 2 -2 10 -10 -2Z M311 81 l15 1 -2 10 -11 -1Z M307 82 l5 1 m15 0 24 -8 M309 98 q6 5 13 1"/>
+    <path d="M331 111 l-10 20 -9 74 70 2 -18 -73 -19 -27" fill="#d8e1ce"/>
+    <path d="M329 118 q7 18 17 3 M352 158 l16 -1 2 15 -13 2Z"/>
+    <!-- One legible inquiry on the screen. -->
+    <path d="M21 201 Q192 197 411 203 l-1 13 Q186 211 20 214Z" fill="#e7d6bb"/>
+    <path d="M42 215 l-2 33 M390 215 l3 30"/>
+    <path d="M145 120 l113 -9 15 71 -115 7Z" fill="#fffdf8"/>
+    <path d="M156 132 l90 -7 2 13 -90 7Z" fill="#d9e0ca"/>
+    <path d="M164 157 l16 -1 1 10 -16 1Z m1 0 7 -6 8 5 M190 154 l42 -3 m-41 12 24 -2" stroke-width="2"/>
+    <path d="M158 189 l115 -7 40 17 -126 8Z" fill="#e5ded0"/>
+    <path d="M219 195 l36 -2 10 5 -38 2Z" stroke-width="1.7"/>
+    <path d="M351 127 q14 28 1 42 l-49 17 -40 11 -7 -2"/>
+    <g class="owner-points"><path d="M320 128 q-7 17 -26 24 l-35 -7 -15 2 m16 -2 -5 -5"/></g>
+    <path d="M89 225 q36 2 57 0 m155 8 46 1" stroke="#beac93" stroke-width="1.6"/>
+  </g>
+  <g fill="#302a24"><circle cx="99" cy="75" r="2.7"/><circle cx="115" cy="74" r="2.7"/></g>
+</Sketch>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.gesture-played) .owner-points { transform-origin: 320px 128px; animation: point-out 1.35s ease-in-out; }
+    @keyframes point-out { 0% { transform: rotate(-10deg); } 55% { transform: rotate(2deg); } }
+  }
+</style>
