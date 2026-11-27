@@ -1,11 +1,12 @@
 ---
 import { site } from '../site.config.ts';
+import { home } from '../data/home';
 const base = import.meta.env.BASE_URL;
 const nav = [
   { href: `${base}#experience`, label: 'Experience' },
   { href: `${base}#now`, label: 'Local work' },
   { href: `${base}#teaching`, label: 'Teaching' },
-  { href: `${base}notes/`, label: 'Writing' },
+  { href: `${base}notes/`, label: home.notes.heading },
   { href: `${base}resume/`, label: 'Résumé' },
   { href: `${base}#contact`, label: 'Contact' },
 ];
@@ -62,7 +63,7 @@ const nav = [
   }
   .header-inner { min-height: 72px; display: flex; gap: 20px; justify-content: space-between; align-items: center; }
   .brand { display: inline-flex; gap: 9px; align-items: center; font-weight: 700; font-size: 24px; color: var(--ink); text-decoration: none; white-space: nowrap; }
-  .desktop-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; font-size: 15px; }
+  .desktop-nav { display: flex; flex-wrap: wrap; gap: 8px clamp(10px, calc(4vw - 24px), 24px); font-weight: 600; font-size: 15px; }
   nav a { padding: 8px 0; color: var(--ink-soft); text-decoration-color: #bfb29b; }
   nav a:hover, nav a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
   .mobile-menu { display: none; }

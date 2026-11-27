@@ -1,12 +1,13 @@
 // RSS feed of the notes, so readers can follow along: /rss.xml
 import rss from '@astrojs/rss';
 import { site } from '../site.config.ts';
+import { home } from '../data/home.ts';
 import { getNotes } from '../lib/content.ts';
 
 export async function GET(context) {
   const notes = await getNotes();
   return rss({
-    title: `${site.name} — notes`,
+    title: `${site.name} — ${home.notes.heading}`,
     description: site.description,
     site: context.site ?? site.url,
     items: notes.map((n) => ({

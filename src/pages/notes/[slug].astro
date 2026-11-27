@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ShareButton from '../../components/ShareButton.astro';
 import { mdxComponents } from '../../components/mdx.ts';
+import { home } from '../../data/home';
 import { getNotes, noteUrl } from '../../lib/content.ts';
 import { edit, editBody } from '../../lib/edit.ts';
 
@@ -21,13 +22,13 @@ const base = import.meta.env.BASE_URL;
 <BaseLayout title={note.data.title} description={note.data.summary} type="article">
   <article class="wrap article">
     <a class="back" href={base}>← Back to portfolio</a>
-    {note.data.kicker && <p class="kicker" {...edit(note.filePath, 'kicker')}>{note.data.kicker}</p>}
+    {note.data.kicker && <p class="kicker" {...edit(note.filePath, 'kicker')}>{note.data.kicker === 'notes' ? home.notes.heading : note.data.kicker}</p>}
     <h1 {...edit(note.filePath, 'title')}>{note.data.title}</h1>
     <div class="prose" {...editBody(note.filePath)}><Content components={mdxComponents} /></div>
     <div class="share"><ShareButton title={note.data.title} /></div>
-    <nav class="pager" aria-label="More notes">
+    <nav class="pager" aria-label="More essays">
       {prev ? <a href={noteUrl(prev.id)}>← {prev.data.title}</a> : <a href={base}>← Portfolio</a>}
-      {next ? <a href={noteUrl(next.id)}>Next: {next.data.title} →</a> : <a href={`${base}notes/`}>All notes →</a>}
+      {next ? <a href={noteUrl(next.id)}>Next: {next.data.title} →</a> : <a href={`${base}notes/`}>All essays →</a>}
     </nav>
   </article>
 </BaseLayout>

@@ -1,6 +1,6 @@
 # Nafew Mustafa — all site text
 
-_Generated 2026-11-26 by `npm run content:export`. Edit the source files listed, not this file._
+_Generated 2026-11-27 by `npm run content:export`. Edit the source files listed, not this file._
 
 
 ## Home page
@@ -132,7 +132,7 @@ I help teachers turn lessons into games students want to play, then measure whet
 
 Teachers pick the topics; each issue sends them education research on what helps students, so what they try in class has evidence behind it.
 
-### What drives me
+### Thoughts & Beliefs
 
 This blog is half technical, half philosophical, half me sharing things I thought were cool :)). I added lots of stick figures to help make things stick <3.
 
