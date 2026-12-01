@@ -22,8 +22,8 @@ Newest update first. Add a new dated section at the top each time work is shippe
 
 ### Next
 
-1. **Fix the LinkedIn link** in `src/site.config.ts`. It is `https://linkedin.com/nafew-mustafa`, which is missing `/in/`, so the footer link likely goes to a missing page.
-2. **Add the GitHub link** in `src/site.config.ts` (`links.github` is empty).
+1. **Confirm the LinkedIn address.** The link was changed to `https://www.linkedin.com/in/nafew-mustafa/` (it was missing `/in/`). The `nafew-mustafa` part was kept from the old link and has not been checked against the real profile.
+2. ~~Add the GitHub link~~ Done: the footer now links to `https://github.com/Nafyou`.
 3. **Add dates for Rivr and Prescient** (`start:` / `end:` are still commented out in `src/content/experience/rivr.mdx` and `prescient.mdx`).
 4. **Set up the name-suggestion form** (optional): paste a Formspree endpoint into `formEndpoint`. Until then the form opens the reader's email app.
 5. **Proofread** `CONTENT_EXPORT.md` end to end.

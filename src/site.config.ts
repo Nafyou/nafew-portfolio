@@ -14,8 +14,8 @@ export const site = {
 
   email: 'storytechs@gmail.com',
   links: {
-    linkedin: 'https://linkedin.com/nafew-mustafa',
-    github: '',
+    linkedin: 'https://www.linkedin.com/in/nafew-mustafa/',
+    github: 'https://github.com/Nafyou',
   },
 
   // Where the "help me name them" form sends suggestions.
