@@ -1,0 +1,145 @@
+---
+import { site } from '../site.config';
+import { noteUrl } from '../lib/content';
+
+const ice = ['.....', '..#..', '....#', '.#...', '...#.'];
+const finish = 8;
+const moves = [
+  { name: 'Left', arrow: '←', dx: -1, dy: 0 },
+  { name: 'Up', arrow: '↑', dx: 0, dy: -1 },
+  { name: 'Down', arrow: '↓', dx: 0, dy: 1 },
+  { name: 'Right', arrow: '→', dx: 1, dy: 0 },
+];
+const ideaLink = 'mailto:' + site.email + '?subject=' + encodeURIComponent('A little game idea for your portfolio');
+---
+<div class="games">
+  <article class="game" id="word-wall">
+    <h3>The word wall</h3>
+    <p>Climb from HOLD to HARD. Pick a word that changes exactly one letter each time.</p>
+    <svg class="cliff" viewBox="0 0 320 142" role="img" aria-label="A stick figure climbing along four holds toward a flag">
+      <path d="M0 132 Q65 121 104 98 T202 62 Q255 27 320 19 V142 H0Z" fill="#e8dcc6"/>
+      <path d="M0 132 Q65 121 104 98 T202 62 Q255 27 320 19" fill="none" stroke="#9e8465" stroke-width="2"/>
+      <g fill="#ae6948"><ellipse cx="46" cy="124" rx="8" ry="3"/><ellipse cx="102" cy="101" rx="8" ry="3"/><ellipse cx="158" cy="78" rx="8" ry="3"/><ellipse cx="214" cy="55" rx="8" ry="3"/><ellipse cx="270" cy="32" rx="8" ry="3"/></g>
+      <path d="M285 25 V4 l21 5 -21 6" fill="#b9c9ac" stroke="#36483b" stroke-width="2"/>
+      <g class="climber" stroke="#302b24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle cx="46" cy="92" r="7" fill="#ffe39a"/><path d="m46 100 -4 12 -7 10 m7 -10 10 3 4 -6 m-11 -5 11 -5 4 -7 m-17 11 -9 5"/>
+      </g>
+    </svg>
+    <div class="play" hidden>
+      <p class="status" aria-live="polite" data-wall-status>Current word: HOLD.</p>
+      <div class="choices" aria-label="Word holds" role="group">
+        {['CORD', 'HARD', 'GOLD', 'COLD', 'CARD', 'SOLD'].map(word => <button type="button" data-word={word}>{word}</button>)}
+      </div>
+      <button class="reset" type="button" data-wall-reset>Start over</button>
+    </div>
+  </article>
+  <article class="game" id="ice-puzzle">
+    <h3>One more glide</h3>
+    <p>Stop on the star in four glides. Pick a direction and you’ll slide until a barrier or the edge stops you.</p>
+    <svg class="rink" viewBox="-3 -3 206 206" role="img" aria-label="Five by five rink. Start at row 5, column 1. Star at row 2, column 4.">
+      {ice.flatMap((row, y) => [...row].map((tile, x) =>
+        <g transform={`translate(${40*x} ${40*y})`}>
+          <rect width="40" height="40" fill={tile === '#' ? '#536859' : '#edf3ed'} stroke="#b4c3b5"/>
+          {tile === '#' && <path d="m10 27 14 -14 m-4 15 9 -9" stroke="#b7c8ad" stroke-width="2"/>}
+          {5*y+x === finish && <path d="m20 6 4 9 10 1 -8 7 2 10 -8 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#e8b85e" stroke="#826236"/>}
+        </g>
+      ))}
+      <g class="skater" stroke="#302b24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <circle cx="21" cy="9" r="5" fill="#ffe39a"/><path d="m20 15 -3 9 7 6 4 1 m-11 -7 -7 3 -3 -2 m12 -6 8 1 3 -3 m-12 1 -7 -2 M23 33 h9 m-28 -6 6 3"/>
+      </g>
+    </svg>
+    <div class="play" hidden>
+      <p class="status" aria-live="polite" data-ice-status>Row 5, column 1. Glides: 0.</p>
+      <div class="choices" role="group" aria-label="Skating directions">
+        {moves.map(move => <button type="button" aria-label={move.name} data-dx={move.dx} data-dy={move.dy}><span aria-hidden="true">{move.arrow}</span></button>)}
+      </div>
+      <button class="reset" type="button" data-ice-reset>Start over</button>
+      <details><summary>Rink layout in words</summary><p>The star is at row 2, column 4. Barriers are at (2, 3), (3, 5), (4, 2), and (5, 4). Rows count down from the top.</p></details>
+    </div>
+  </article>
+</div>
+<noscript><p>Turn on JavaScript to play the puzzles.</p></noscript>
+<aside class="invite">
+  <h3>Got a puzzle for me?</h3>
+  <p>I’d love to try a word route you made up, a rink layout that stumped you, or a game you use in class.</p>
+  <a href={ideaLink}>Email me your idea</a>
+  <a href={noteUrl('every-new-teaching-tool') + '#help-me-name-them'}>Help name the classroom games</a>
+</aside>
+<script define:vars={{ice, finish}}>
+  const wall = document.getElementById('word-wall');
+  const status = wall.querySelector('[data-wall-status]');
+  const words = wall.querySelectorAll('[data-word]');
+  const route = ['HOLD', 'COLD', 'CORD', 'CARD', 'HARD'];
+  let word = route[0];
+  let steps = 0;
+  function setWord(next, message) {
+    word = next;
+    const height = Math.max(0, route.indexOf(word));
+    wall.querySelector('.climber').style.transform = 'translate(' + height * 56 + 'px,' + height * -23 + 'px)';
+    status.textContent = message;
+    words.forEach(button => button.disabled = word === 'HARD' || button.dataset.word === word);
+  }
+  words.forEach(button => button.addEventListener('click', () => {
+    const next = button.dataset.word;
+    const differences = [...word].filter((letter, i) => letter !== next[i]).length;
+    if (differences !== 1) {
+      status.textContent = word + ' → ' + next + ' changes ' + differences + ' letters. Try changing just one.';
+      return;
+    }
+    steps++;
+    setWord(next, next === 'HARD' ? 'Summit! You reached HARD in ' + steps + ' moves.' : 'Current word: ' + next + '. Moves: ' + steps + '.');
+  }));
+  wall.querySelector('[data-wall-reset]').addEventListener('click', () => {
+    steps = 0;
+    setWord('HOLD', 'Current word: HOLD. Starting again.');
+  });
+  wall.querySelector('.play').hidden = false;
+
+  const rink = document.getElementById('ice-puzzle');
+  const iceStatus = rink.querySelector('[data-ice-status]');
+  const directions = rink.querySelectorAll('[data-dx]');
+  let x = 0, y = 4, glides = 0;
+  function drawSkater(message) {
+    rink.querySelector('.skater').style.transform = 'translate(' + x * 40 + 'px,' + y * 40 + 'px)';
+    iceStatus.textContent = message;
+    directions.forEach(button => button.disabled = y * 5 + x === finish);
+  }
+  directions.forEach(button => button.addEventListener('click', () => {
+    const dx = Number(button.dataset.dx), dy = Number(button.dataset.dy);
+    if (ice[y + dy]?.[x + dx] !== '.') {
+      iceStatus.textContent = 'Blocked from row ' + (y + 1) + ', column ' + (x + 1) + '. Pick another direction.';
+      return;
+    }
+    while (ice[y + dy]?.[x + dx] === '.') { x += dx; y += dy; }
+    glides++;
+    const position = 'Row ' + (y + 1) + ', column ' + (x + 1) + '. Glides: ' + glides + '.';
+    drawSkater(y * 5 + x === finish ? 'You landed on the star in ' + glides + ' glides! ' + (glides === 4 ? 'That’s the shortest route.' : 'Can you do it in four?') : position);
+  }));
+  rink.querySelector('[data-ice-reset]').addEventListener('click', () => {
+    x = 0; y = 4; glides = 0;
+    drawSkater('Row 5, column 1. Glides: 0.');
+  });
+  rink.querySelector('.play').hidden = false;
+</script>
+<style>
+  .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
+  .game { border-top: 1px solid var(--line); padding-top: 20px; }
+  h3 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 8px; }
+  .game > p, .invite p { color: var(--ink-soft); max-width: 55ch; }
+  svg { display: block; margin: 16px auto; }
+  .cliff { width: min(100%, 420px); height: 170px; }
+  .rink { height: 170px; }
+  .skater { transform: translateY(160px); }
+  .status { font-family: var(--font-hand); font-size: 18px; margin-bottom: 8px; }
+  .choices { display: flex; gap: 6px; flex-wrap: wrap; }
+  button { color: var(--ink); background: var(--card); font: inherit; cursor: pointer; }
+  .choices button { min-height: 44px; min-width: 44px; padding: 5px 10px; border: 1px solid #b7a68d; border-radius: 4px; }
+  .choices button:hover:enabled { background: var(--sand); }
+  .choices button:disabled { opacity: .55; cursor: default; }
+  .reset { padding: 8px 0; border: 0; color: var(--accent-dark); background: transparent; text-decoration: underline; }
+  details { font-size: 15px; }
+  .invite { margin-top: 40px; padding: 22px 0 0; border-top: 1px solid var(--line); }
+  .invite a { display: inline-block; padding: 8px 0; margin-right: 18px; }
+  @media (prefers-reduced-motion: no-preference) { .skater, .climber { transition: transform .32s var(--ease); } }
+  @media (max-width: 720px) { .games { grid-template-columns: 1fr; } }
+</style>

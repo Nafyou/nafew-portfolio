@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HobbyGames from '../components/HobbyGames.astro';
 import HeroSketchbook from '../components/HeroSketchbook.astro';
 import Section from '../components/Section.astro';
 import ExperienceCard from '../components/ExperienceCard.astro';
@@ -113,6 +114,9 @@ const { hero, experience, now, teaching, notes: notesCopy } = home;
       ))}
     </div>
     <p class="all"><a href={`${import.meta.env.BASE_URL}notes/`}>All essays →</a></p>
+  </Section>
+  <Section id="hobbies" heading="Hobbies" blurb="I love rock climbing and ice skating. Here are two little puzzles you can play between essays.">
+    <HobbyGames />
   </Section>
   <section class="wrap authorship" id="authorship" aria-labelledby="authorship-heading">
     <div>

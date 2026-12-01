@@ -1,7 +1,7 @@
 ---
 client: Restaurants, real estate, grocery
 title: Restaurant sites and small-shop dashboards
-impact: "The sushi sites I built went from zero views to thousands. Restaurant revenue also rose during that period. I don’t have a separate estimate of how much came from the sites."
+impact: "The sushi sites I built got thousands of views, people checked it out for quick information, increasing revenue and profit. It's tricky to measure how much in this case."
 order: 3
 ---
 

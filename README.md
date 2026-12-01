@@ -85,7 +85,7 @@ summary: One or two sentences for the card on the home page.
 kicker: notes                 # small handwritten label above the title
 order: 5                      # lower numbers come first
 thumbnail: TeachTangent       # sketch shown on the card (any name in src/sketches/)
-placement: notes              # "notes" = Thoughts & Beliefs grid, "teaching" = Teaching section
+placement: notes              # "notes" = Essays grid, "teaching" = Teaching section
 published: "2026-11-25"
 draft: false
 ---

@@ -1,6 +1,6 @@
 # Nafew Mustafa — all site text
 
-_Generated 2026-11-27 by `npm run content:export`. Edit the source files listed, not this file._
+_Generated 2026-12-01 by `npm run content:export`. Edit the source files listed, not this file._
 
 
 ## Home page
@@ -104,7 +104,7 @@ _Restaurants, real estate, grocery — src/content/projects/local-sites.md_
 
 Websites for hibachi and sushi restaurants, client dashboards for real estate agents, and internal tools for grocery stores. Each owner's data stays in-house and private.
 
-**Result:** The sushi sites I built went from zero views to thousands. Restaurant revenue also rose during that period. I don’t have a separate estimate of how much came from the sites.
+**Result:** The sushi sites I built got thousands of views, people checked it out for quick information, increasing revenue and profit. It's tricky to measure how much in this case.
 
 ### Teaching math, science and code
 
@@ -132,7 +132,7 @@ I help teachers turn lessons into games students want to play, then measure whet
 
 Teachers pick the topics; each issue sends them education research on what helps students, so what they try in class has evidence behind it.
 
-### Thoughts & Beliefs
+### Essays
 
 This blog is half technical, half philosophical, half me sharing things I thought were cool :)). I added lots of stick figures to help make things stick <3.
 

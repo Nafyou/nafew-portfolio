@@ -9,7 +9,7 @@ For the **full text in one document**, run `npm run content:export` and open `CO
 3. **Proof I can ship.** AT&T, Rivr and Prescient, each told as a stick-figure story.
 4. **What I do now.** I win over skeptical small businesses by showing up with something already built, then cover the projects themselves.
 5. **Teaching.** The MCAT agent pipeline, lesson games, the research newsletter, and the "every new tool sounded unnecessary" article with the naming form.
-6. **Thoughts & Beliefs.** Three personal essays.
+6. **Essays.** Three personal essays.
 7. **Contact.**
 
 ---
@@ -23,7 +23,7 @@ For the **full text in one document**, run `npm run content:export` and open `CO
 | 3 | Professional Experience | Three job stories (below). | see below | `content/experience/*.mdx` |
 | 4 | Now: small businesses | Tech debt vs. AI's technical credit. A two-panel story, then four cards. | `ShopFirstKnock`, `ShopSomethingBuilt` | story: `data/home.json` → `now`; cards: `content/projects/*.md` |
 | 5 | Teaching | MCAT three-agent pipeline (Auditor, Question generator, Storyteller), lesson games, research newsletter, plus a featured article card. | `ToolsThroughHistory` on the card | `data/home.json` → `teaching`; card from the article's front matter |
-| 6 | Thoughts & Beliefs | Cards for three essays. | each article's `thumbnail` | front matter in `content/notes/*.mdx` |
+| 6 | Essays | Cards for three essays. | each article's `thumbnail` | front matter in `content/notes/*.mdx` |
 | 7 | Contact (footer) | "Let's bring AI to Main Street, and to the classroom." Email, LinkedIn, GitHub, RSS. | — | `data/home.json` → `contact`; links in `site.config.ts` |
 
 ### Professional Experience
@@ -48,9 +48,9 @@ For the **full text in one document**, run `npm run content:export` and open `CO
 
 | Article | URL | Where its card shows | Sketches | Big idea |
 |---|---|---|---|---|
-| Why I became an engineer | `/notes/why-i-became-an-engineer/` | Thoughts & Beliefs | `EngineerEncyclopedia`, `EngineerPredictions`, `EngineerBystanders` | Dad's 1980s encyclopedia; things don't just happen; don't be a bystander. |
-| Why I love teaching | `/notes/why-i-love-teaching/` | Thoughts & Beliefs | `TeachTangent`, `TeachRadium`, `TeachFourier` | Tangent, radium vs calcium, bits, Fourier and bridges: education lets you see the world anew. |
-| Why I make games | `/notes/why-i-make-games/` | Thoughts & Beliefs | `GamesPainPoints`, `GamesUnknown`, `GamesSlidesVsGame` | Pain points are a limiting lens; fun points to the unknown. |
+| Why I became an engineer | `/notes/why-i-became-an-engineer/` | Essays | `EngineerEncyclopedia`, `EngineerPredictions`, `EngineerBystanders` | Dad's 1980s encyclopedia; things don't just happen; don't be a bystander. |
+| Why I love teaching | `/notes/why-i-love-teaching/` | Essays | `TeachTangent`, `TeachRadium`, `TeachFourier` | Tangent, radium vs calcium, bits, Fourier and bridges: education lets you see the world anew. |
+| Why I make games | `/notes/why-i-make-games/` | Essays | `GamesPainPoints`, `GamesUnknown`, `GamesSlidesVsGame` | Pain points are a limiting lens; fun points to the unknown. |
 | Every new teaching tool sounded unnecessary at first | `/notes/every-new-teaching-tool/` | Teaching section | `ToolsThroughHistory`, `ToolsOwnPath`, `ToolsNameIdeas` | Writing → chalkboards → slides → AI games. Has the **name-suggestion form**. |
 
 The full list is also at `/notes/`.
